@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { Socket } from "socket.io-client";
 import { CircleCheck, ClipboardCheck, ClipboardList, Download, LoaderCircle, Lock, LockOpen, Pencil, Plus, Search, SearchX, Trash2, TriangleAlert, X } from "lucide-react";
 import type { CampanaInspeccion, DetalleInspeccion, ExtintorInspeccion, RegistroInspeccion } from "../../../types";
@@ -24,6 +25,7 @@ function DetalleRegistro({ socket, extintor, registro, onClose }: { socket: Sock
   const [ampliada, setAmpliada] = useState<string | null>(null);
   // Esc: primero cierra la foto ampliada; si no hay, cierra el detalle.
   useTeclaEscape(true, () => (ampliada ? setAmpliada(null) : onClose()));
+  useBloqueoScroll(!!ampliada);
 
   useEffect(() => {
     setFotos({});
@@ -51,7 +53,7 @@ function DetalleRegistro({ socket, extintor, registro, onClose }: { socket: Sock
               const v = (registro as any)[it.clave] as string;
               return (
                 <div key={it.clave} className="rounded-xl bg-zinc-950 border border-zinc-800 px-3 py-2">
-                  <p className="text-[10px] font-bold uppercase text-zinc-500">{it.etiqueta}</p>
+                  <p className="text-xs font-bold uppercase text-zinc-500">{it.etiqueta}</p>
                   <p className={`text-xs font-black ${v === "NECESITA CAMBIO" ? "text-red-400" : v === "NO APLICA" ? "text-zinc-400" : "text-emerald-400"}`}>{v || "—"}</p>
                 </div>
               );
@@ -72,7 +74,7 @@ function DetalleRegistro({ socket, extintor, registro, onClose }: { socket: Sock
           {tipos.map((f) => (
             <button key={f.tipo} onClick={() => fotos[f.tipo] && setAmpliada(fotos[f.tipo])} className="flex flex-col gap-1 text-left">
               <div className="aspect-3/4 rounded-xl bg-zinc-950 border border-zinc-800 overflow-hidden flex items-center justify-center">
-                {fotos[f.tipo] ? <img src={fotos[f.tipo]} alt={f.etiqueta} className="w-full h-full object-cover" /> : <LoaderCircle className="w-5 h-5 text-zinc-600 animate-spin" />}
+                {fotos[f.tipo] ? <img src={fotos[f.tipo]} alt={f.etiqueta} className="w-full h-full object-cover" /> : <LoaderCircle className="w-5 h-5 text-zinc-500 animate-spin" />}
               </div>
               <span className="text-[11px] font-bold text-zinc-500">{f.etiqueta}</span>
             </button>
@@ -86,7 +88,7 @@ function DetalleRegistro({ socket, extintor, registro, onClose }: { socket: Sock
         </label>
       )}
       {ampliada && (
-        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-6" onClick={() => setAmpliada(null)}>
+        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-6" onClick={() => setAmpliada(null)} role="dialog" aria-modal="true" aria-label="Foto ampliada">
           <img src={ampliada} alt="Foto" className="max-w-full max-h-full rounded-xl" />
         </div>
       )}
@@ -298,7 +300,7 @@ export default function InspeccionesPage({ socket }: { socket: Socket | null }) 
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/20 min-h-80 flex flex-col items-center justify-center gap-3 text-center px-6">
-            <ClipboardCheck className="w-12 h-12 text-zinc-600" strokeWidth={1.5} />
+            <ClipboardCheck className="w-12 h-12 text-zinc-500" strokeWidth={1.5} />
             <p className="text-base font-bold text-zinc-200">{campanas.length === 0 ? "Aún no hay inspecciones" : "Elige una inspección de la lista"}</p>
             <p className="text-sm text-zinc-400 max-w-md">Una inspección habilita a los técnicos para revisar los extintores de una empresa o sede desde la app, con fotos y hallazgos. Aquí verás el avance en tiempo real.</p>
             {campanas.length === 0 && <button onClick={() => setModal({ campana: null })} className="mt-1 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-700 hover:bg-red-600 text-white text-sm font-bold"><Plus className="w-4 h-4" />Habilitar la primera</button>}

@@ -3,9 +3,7 @@ import type { Socket } from "socket.io-client";
 import toast from "react-hot-toast";
 import type { Servicio } from "../types";
 import { confirmar } from "../components/ui/Notificaciones";
-
-const claveSede = (sedeId?: string | null): string =>
-  sedeId === undefined ? "__todas__" : sedeId === null ? "__sin_sede__" : sedeId;
+import { claveSede } from "../utils/sede";
 
 export function useServicios(socket: Socket | null, empresaId: string | undefined, sedeId: string | null | undefined) {
   const [servicios, setServicios] = useState<Servicio[]>([]);

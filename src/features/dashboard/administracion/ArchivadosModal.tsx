@@ -1,6 +1,7 @@
 import React from "react";
 import { Archive, ArchiveRestore, Building2, ChevronDown, FireExtinguisher, Package, Receipt, Trash2, X } from "lucide-react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { ArchivedTab } from "./useArchivados";
 
 type Props = {
@@ -35,13 +36,14 @@ export default function ArchivadosModal({
   onRestoreCotizacion, onHardDeleteCotizacion, userRole, comoPagina = false
 }: Props) {
   useTeclaEscape(isOpen && !comoPagina, onClose);
+  useBloqueoScroll(isOpen && !comoPagina);
   if (!isOpen) return null;
 
   const tabBtnCls = (activo: boolean) =>
     `flex-1 flex items-center justify-center gap-2 whitespace-nowrap px-3 py-3.5 text-[13px] font-bold transition-all border-b-2 ${activo ? "text-red-400 border-red-500 bg-red-950/10" : "text-zinc-500 border-transparent hover:text-zinc-300 hover:bg-zinc-900/50"}`;
 
   return (
-    <div className={comoPagina ? "" : "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"}>
+    <div className={comoPagina ? "" : "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"} role={comoPagina ? undefined : "dialog"} aria-modal={comoPagina ? undefined : true} aria-label={comoPagina ? undefined : "Elementos archivados"}>
       <div className={comoPagina ? "bg-zinc-900/40 border border-zinc-800/60 rounded-2xl w-full flex flex-col" : "bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-5xl max-h-[90vh] flex flex-col shadow-2xl"}>
 
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
@@ -74,8 +76,8 @@ export default function ArchivadosModal({
             </div>
           ) : tab === "empresas" ? (
             empresas.length === 0 ? (
-              <div className="text-center py-16 text-zinc-600 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
-                <Building2 className="w-12 h-12 mb-3 mx-auto text-zinc-700" strokeWidth={1.5} />
+              <div className="text-center py-16 text-zinc-500 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
+                <Building2 className="w-12 h-12 mb-3 mx-auto text-zinc-600" strokeWidth={1.5} />
                 <p className="text-sm font-medium">No hay empresas en la papelera</p>
               </div>
             ) : (
@@ -106,8 +108,8 @@ export default function ArchivadosModal({
             )
           ) : tab === "extintores" ? (
             extintores.length === 0 ? (
-              <div className="text-center py-16 text-zinc-600 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
-                <FireExtinguisher className="w-12 h-12 mb-3 mx-auto text-zinc-700" strokeWidth={1.5} />
+              <div className="text-center py-16 text-zinc-500 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
+                <FireExtinguisher className="w-12 h-12 mb-3 mx-auto text-zinc-600" strokeWidth={1.5} />
                 <p className="text-sm font-medium">No hay extintores en la papelera</p>
               </div>
             ) : (
@@ -152,7 +154,7 @@ export default function ArchivadosModal({
                         <div className="overflow-x-auto bg-zinc-950/20">
                           <table className="w-full text-sm">
                             <thead className="bg-zinc-900/80">
-                              <tr className="text-left text-[10px] font-black uppercase tracking-widest text-zinc-500">
+                              <tr className="text-left text-xs font-black uppercase tracking-widest text-zinc-500">
                                 <th className="px-5 py-4 border-b border-zinc-800/80">N° Serie</th>
                                 <th className="px-5 py-4 border-b border-zinc-800/80">Marca</th>
                                 <th className="px-5 py-4 border-b border-zinc-800/80">Agente</th>
@@ -209,8 +211,8 @@ export default function ArchivadosModal({
             )
           ) : tab === "inventario" ? (
             inventario.length === 0 ? (
-              <div className="text-center py-16 text-zinc-600 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
-                <Package className="w-12 h-12 mb-3 mx-auto text-zinc-700" strokeWidth={1.5} />
+              <div className="text-center py-16 text-zinc-500 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
+                <Package className="w-12 h-12 mb-3 mx-auto text-zinc-600" strokeWidth={1.5} />
                 <p className="text-sm font-medium">No hay productos en la papelera</p>
               </div>
             ) : (
@@ -241,8 +243,8 @@ export default function ArchivadosModal({
             )
           ) : (
             cotizaciones.length === 0 ? (
-              <div className="text-center py-16 text-zinc-600 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
-                <Receipt className="w-12 h-12 mb-3 mx-auto text-zinc-700" strokeWidth={1.5} />
+              <div className="text-center py-16 text-zinc-500 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
+                <Receipt className="w-12 h-12 mb-3 mx-auto text-zinc-600" strokeWidth={1.5} />
                 <p className="text-sm font-medium">No hay cotizaciones en la papelera</p>
               </div>
             ) : (

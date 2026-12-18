@@ -1,5 +1,6 @@
 import { NotebookPen, X } from "lucide-react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 type Props = {
     observation: string | null;
@@ -8,10 +9,11 @@ type Props = {
 
 export default function ObservacionModal({ observation, onClose }: Props) {
     useTeclaEscape(observation !== null, onClose);
+    useBloqueoScroll(observation !== null);
     if (observation === null) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={onClose}>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" onClick={onClose} role="dialog" aria-modal="true" aria-label="Observaciones del extintor">
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md shadow-2xl flex flex-col" onClick={(e) => e.stopPropagation()}>
                 <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-800/20 rounded-t-2xl">
                     <h3 className="text-base font-bold text-white flex items-center gap-2">

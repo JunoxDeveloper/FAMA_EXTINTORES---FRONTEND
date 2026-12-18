@@ -1,7 +1,9 @@
 import React from "react";
 import { Pencil, Trash2, Users, X } from "lucide-react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import { modalInput } from "../../../components/ui/ModalCampos";
+import { CLAVE_MINIMA } from "./useUsuarios";
 
 const NOMBRE_ROL: Record<string, string> = { boss: "Jefe", admin: "Administrador", worker: "Técnico" };
 
@@ -27,10 +29,11 @@ export default function UsuariosModal({
   editingUserId, setEditingUserId, savingUser, userError, claveFabrica, onSave, onDelete, comoPagina = false
 }: Props) {
   useTeclaEscape(isOpen && !comoPagina, onClose);
+  useBloqueoScroll(isOpen && !comoPagina);
   if (!isOpen) return null;
 
   return (
-    <div className={comoPagina ? "" : "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"}>
+    <div className={comoPagina ? "" : "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"} role={comoPagina ? undefined : "dialog"} aria-modal={comoPagina ? undefined : true} aria-label={comoPagina ? undefined : "Gestión de usuarios"}>
       <div className={comoPagina ? "bg-zinc-900/40 border border-zinc-800/60 rounded-2xl w-full flex flex-col" : "bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl"}>
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
           {comoPagina ? <h1 className="text-xl font-black text-white flex items-center gap-2.5"><Users className="w-5 h-5 text-red-500" />Usuarios</h1> : <h3 className="text-lg font-bold text-white flex items-center gap-2"><Users className="w-5 h-5 text-red-500" />Gestión de Usuarios</h3>}
@@ -45,32 +48,32 @@ export default function UsuariosModal({
             </div>
           )}
           <div className="px-6 py-5 border-b border-zinc-800/60 bg-zinc-950/30">
-            <p className="text-[10px] font-bold text-red-500 uppercase tracking-widest mb-3">
+            <p className="text-xs font-bold text-red-500 uppercase tracking-widest mb-3">
               {editingUserId ? "Editar Usuario" : "Nuevo Usuario"}
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Usuario</label>
+                <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Usuario</label>
                 <input className={modalInput} value={userForm.username}
                   onChange={(e) => setUserForm((p: any) => ({ ...p, username: e.target.value }))}
                   placeholder="nombre de usuario" />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">
+                <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">
                   {editingUserId ? "Nueva Contraseña (vacío = no cambiar)" : "Contraseña"}
                 </label>
                 <input type="password" className={modalInput} value={userForm.password}
                   onChange={(e) => setUserForm((p: any) => ({ ...p, password: e.target.value }))}
-                  placeholder={editingUserId ? "Dejar vacío para no cambiar" : "Mínimo 4 caracteres"} minLength={4} />
+                  placeholder={editingUserId ? "Dejar vacío para no cambiar" : `Mínimo ${CLAVE_MINIMA} caracteres`} minLength={CLAVE_MINIMA} />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Nombre para mostrar</label>
+                <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Nombre para mostrar</label>
                 <input className={modalInput} value={userForm.displayName}
                   onChange={(e) => setUserForm((p: any) => ({ ...p, displayName: e.target.value }))}
                   placeholder="Nombre completo" />
               </div>
               <div className="flex flex-col gap-1">
-                <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Rol</label>
+                <label className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Rol</label>
                 <select className={modalInput} value={userForm.role}
                   onChange={(e) => setUserForm((p: any) => ({ ...p, role: e.target.value }))}>
                   <option value="worker">Técnico — Aplicación móvil</option>

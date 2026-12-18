@@ -89,7 +89,7 @@ export default function EmpresaFormView({ empresa, setEmpresa, handleEmpresaSave
           <Field label={esPersona ? "DNI" : "RUC"} className="sm:col-span-2">
             <div className="relative">
               <input className={inputCls} value={empresa.ruc} onChange={(e) => setRuc(e.target.value)} placeholder={esPersona ? "8 dígitos" : "20xxxxxxxxx"} inputMode="numeric" maxLength={maxLen} style={{ paddingRight: "4.5rem" }} />
-              <span className={`absolute right-3 top-1/2 -translate-y-1/2 text-[10px] md:text-xs font-bold ${empresa.ruc.length === maxLen ? "text-emerald-500" : "text-zinc-400 bg-zinc-50 px-1"}`}>
+              <span className={`absolute right-3 top-1/2 -translate-y-1/2 text-xs md:text-xs font-bold ${empresa.ruc.length === maxLen ? "text-emerald-500" : "text-zinc-400 bg-zinc-50 px-1"}`}>
                 <span className="inline-flex items-center gap-0.5">{empresa.ruc.length}/{maxLen}{empresa.ruc.length === maxLen && <Check className="w-3.5 h-3.5" strokeWidth={3} />}</span>
               </span>
             </div>

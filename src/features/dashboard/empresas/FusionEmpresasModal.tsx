@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { Socket } from "socket.io-client";
 import { ArrowLeft, ArrowLeftRight, ArrowRight, Check, CircleCheck, Clock, GitMerge, History, LoaderCircle, Lock, RotateCcw, TriangleAlert, X } from "lucide-react";
 import { confirmar } from "../../../components/ui/Notificaciones";
@@ -32,6 +33,7 @@ export default function FusionEmpresasModal({ isOpen, onClose, socket, empresas,
   const [paso, setPaso] = useState(0);
   // Esc cierra solo en el primer paso (después se perdería lo elegido).
   useTeclaEscape(isOpen && paso === 0 && !ejecutando, onClose);
+useBloqueoScroll(isOpen);
   const [empresaOrigenId, setEmpresaOrigenId] = useState("");
   const [empresaDestinoId, setEmpresaDestinoId] = useState("");
   const [sedeDestinoId, setSedeDestinoId] = useState<string>("");
@@ -197,7 +199,7 @@ export default function FusionEmpresasModal({ isOpen, onClose, socket, empresas,
 
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Fusionar empresas">
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl">
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <div>
@@ -277,7 +279,7 @@ export default function FusionEmpresasModal({ isOpen, onClose, socket, empresas,
                     <span className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black transition-all ${activo ? "bg-red-700 text-white shadow-md" : completado ? "bg-emerald-800/70 text-emerald-100" : "bg-zinc-800 text-zinc-500"}`}>
                       {completado ? <Check className="w-3.5 h-3.5" strokeWidth={3} /> : i + 1}
                     </span>
-                    <span className={`text-[9px] font-bold ${activo ? "text-zinc-200" : "text-zinc-600"}`}>{titulo}</span>
+                    <span className={`text-xs font-bold ${activo ? "text-zinc-200" : "text-zinc-500"}`}>{titulo}</span>
                   </button>
                 );
               })}
@@ -387,7 +389,7 @@ export default function FusionEmpresasModal({ isOpen, onClose, socket, empresas,
                             {s.notas && <p className="text-xs text-zinc-500 italic truncate">{s.notas}</p>}
                             {seleccionado && existentesDestino > 0 && (
                               <div className="flex items-center gap-2 pt-1">
-                                <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Posición en destino</span>
+                                <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Posición en destino</span>
                                 <select
                                   value={posicionEfectiva(s.id, mesClave)}
                                   onChange={(e) => setPosiciones((prev) => ({ ...prev, [s.id]: Number(e.target.value) }))}
@@ -412,7 +414,7 @@ export default function FusionEmpresasModal({ isOpen, onClose, socket, empresas,
                   <p className="text-[11px] text-zinc-500">Estos historiales mensuales se transferirán completos, sin perder información.</p>
                   {historialPorMesSeleccionado.length === 0 ? (
                     <div className="flex flex-col items-center justify-center gap-3 py-14 text-zinc-500 bg-zinc-900/20 rounded-2xl border border-dashed border-zinc-800">
-                      <History className="w-10 h-10 text-zinc-700" strokeWidth={1.5} />
+                      <History className="w-10 h-10 text-zinc-600" strokeWidth={1.5} />
                       <p className="text-sm font-medium">No hay servicios seleccionados para transferir.</p>
                     </div>
                   ) : (

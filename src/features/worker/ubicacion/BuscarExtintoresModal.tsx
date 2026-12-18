@@ -6,6 +6,7 @@ import MapaTeselas, { type MarcadorMapa } from "../../../components/mapa/MapaTes
 import { descargarZona, mapaSinConexionDisponible, planDescarga, zonaGuardada } from "../../../components/mapa/mapaOffline";
 import { cardinal, distanciaMetros, formatearDistancia, formatearPrecision, haceCuanto, limitesDe, rumboGrados } from "../../../utils/geo";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import { usePosicionEnVivo, useBrujula } from "./useUbicacion";
 
 type Props = {
@@ -43,6 +44,7 @@ export default function BuscarExtintoresModal({ socket, empresaId, sedeId, nombr
   const dentroAntes = useRef(false);
 
   useTeclaEscape(!foto, onClose);
+  useBloqueoScroll(true);
 
   useEffect(() => {
     if (!socket) return;
@@ -122,7 +124,7 @@ export default function BuscarExtintoresModal({ socket, empresaId, sedeId, nombr
   };
 
   return (
-    <div className="fixed inset-0 z-60 bg-zinc-950 flex flex-col text-zinc-800">
+    <div className="fixed inset-0 z-60 bg-zinc-950 flex flex-col text-zinc-800" role="dialog" aria-modal="true" aria-label="Ubicación de extintores">
       <div className="flex items-center gap-3 px-4 h-14 bg-zinc-900 text-white shrink-0">
         <MapPin className="w-5 h-5 text-red-500 shrink-0" />
         <div className="flex-1 min-w-0">
@@ -163,7 +165,7 @@ export default function BuscarExtintoresModal({ socket, empresaId, sedeId, nombr
                   <p className="text-[11px] text-zinc-500 truncate">
                     {destino.referencia ? `«${destino.referencia}» · ` : ""}{formatearPrecision(destino.precision)} · {haceCuanto(destino.capturadaEn)}
                   </p>
-                  {rumbo === null && rumbo2 !== null && !dentro && <p className="text-[10px] text-zinc-400">Sin brújula: la flecha apunta con el norte hacia arriba.</p>}
+                  {rumbo === null && rumbo2 !== null && !dentro && <p className="text-xs text-zinc-400">Sin brújula: la flecha apunta con el norte hacia arriba.</p>}
                 </div>
                 {destino.fotoId && (
                   <button onClick={verFoto} className="w-10 h-10 rounded-xl bg-zinc-100 flex items-center justify-center shrink-0" aria-label="Ver foto del lugar"><ImageIcon className="w-5 h-5" /></button>
@@ -225,7 +227,7 @@ export default function BuscarExtintoresModal({ socket, empresaId, sedeId, nombr
       </div>
 
       {foto && (
-        <div className="fixed inset-0 z-70 bg-black/90 flex items-center justify-center p-4" onClick={() => setFoto(null)}>
+        <div className="fixed inset-0 z-70 bg-black/90 flex items-center justify-center p-4" onClick={() => setFoto(null)} role="dialog" aria-modal="true" aria-label="Foto del extintor">
           <img src={foto} alt="Lugar del extintor" className="max-w-full max-h-full rounded-xl" />
         </div>
       )}

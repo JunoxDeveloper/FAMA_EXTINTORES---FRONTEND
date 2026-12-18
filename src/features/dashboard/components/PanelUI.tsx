@@ -100,7 +100,7 @@ export function MetricPanel({
               <span className="text-sm font-black text-white w-8 text-right">
                 {count}
               </span>
-              <span className="text-[10px] font-medium text-zinc-500 w-10 text-right">
+              <span className="text-xs font-medium text-zinc-500 w-10 text-right">
                 {pct.toFixed(0)}%
               </span>
             </div>
@@ -121,14 +121,14 @@ export function ComponentDots({ ext }: { ext: Extintor }) {
 
   const activos = comps.filter((c) => ext[c.key as keyof Extintor] === "SI");
 
-  if (activos.length === 0) return <span className="text-zinc-600 font-medium">—</span>;
+  if (activos.length === 0) return <span className="text-zinc-500 font-medium">—</span>;
 
   return (
     <div className="flex gap-1.5 flex-wrap">
       {activos.map((c) => (
         <span
           key={c.key}
-          className="flex items-center gap-1 px-2.5 py-1 rounded-md text-[10px] font-bold border bg-emerald-950/40 text-emerald-400 border-emerald-800/60 shadow-sm"
+          className="flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-bold border bg-emerald-950/40 text-emerald-400 border-emerald-800/60 shadow-sm"
         >
           <span className="w-1 h-1 rounded-full bg-emerald-400 animate-pulse" />
           {c.label}

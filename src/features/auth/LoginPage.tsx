@@ -42,46 +42,58 @@ export default function LoginPage({ onLogin }: { onLogin: (user: Usuario) => voi
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
           <h1 className="text-4xl font-black tracking-[5px] text-white">FAMA</h1>
-          <p className="text-red-500 text-[10px] font-semibold tracking-[6px] uppercase mt-1">Extintores</p>
+          <p className="text-red-500 text-xs font-semibold tracking-[6px] uppercase mt-1">Extintores</p>
         </div>
 
-        <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col gap-4">
+        <form
+          className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 flex flex-col gap-4"
+          onSubmit={(e) => { e.preventDefault(); handleSubmit(); }}
+        >
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Usuario</label>
+            <label htmlFor="login-usuario" className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Usuario</label>
             <input
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:border-red-600 transition-colors"
+              id="login-usuario"
+              name="username"
+              type="text"
+              autoComplete="username"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
+              autoFocus
+              className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-colors"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               placeholder="Ingresa tu usuario"
-              onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label className="text-[10px] font-semibold text-zinc-500 uppercase tracking-wider">Contraseña</label>
+            <label htmlFor="login-password" className="text-xs font-semibold text-zinc-400 uppercase tracking-wider">Contraseña</label>
             <input
+              id="login-password"
+              name="password"
               type="password"
-              className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:border-red-600 transition-colors"
+              autoComplete="current-password"
+              className="w-full bg-zinc-800 border border-zinc-700 rounded-xl px-4 py-3 text-sm text-zinc-200 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-colors"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              onKeyDown={(e) => e.key === "Enter" && handleSubmit()}
             />
           </div>
 
           {error && (
-            <p className="text-red-400 text-xs font-semibold bg-red-950/40 border border-red-900/60 rounded-xl px-3 py-2">
+            <p role="alert" className="text-red-400 text-xs font-semibold bg-red-950/40 border border-red-900/60 rounded-xl px-3 py-2">
               {error}
             </p>
           )}
 
           <button
-            onClick={handleSubmit}
+            type="submit"
             disabled={loading || !username || !password}
-            className="w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold text-sm disabled:opacity-50 transition-colors mt-2"
+            className="w-full py-3 rounded-xl bg-red-700 hover:bg-red-600 text-white font-bold text-sm disabled:opacity-50 transition-colors mt-2 focus:outline-none focus:ring-2 focus:ring-red-500/40"
           >
             {loading ? "Verificando..." : "Ingresar"}
           </button>
-        </div>
+        </form>
       </div>
     </div>
   );

@@ -17,8 +17,8 @@ const A4_WIDTH_PX = 210 * 3.7795275591;
 const A4_HEIGHT_PX = 297 * 3.7795275591;
 
 const fieldCls = "w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-red-600";
-const labelCls = "text-[10px] font-bold text-zinc-500 uppercase tracking-wide";
-const sectionLabelCls = "text-[10px] font-bold text-zinc-600 uppercase tracking-widest";
+const labelCls = "text-xs font-bold text-zinc-500 uppercase tracking-wide";
+const sectionLabelCls = "text-xs font-bold text-zinc-500 uppercase tracking-widest";
 
 const anioActual = () => String(new Date().getFullYear());
 
@@ -239,7 +239,7 @@ export default function CotizacionesPage({ socket }: { socket: Socket | null }) 
         <div className="bg-zinc-900/40 border border-zinc-800/60 rounded-2xl p-5">
           {cotizaciones.length === 0 ? (
             <div className="flex flex-col items-center justify-center gap-3 py-16 text-zinc-500">
-              <ReceiptText className="w-12 h-12 text-zinc-700" strokeWidth={1.5} />
+              <ReceiptText className="w-12 h-12 text-zinc-600" strokeWidth={1.5} />
               <p className="text-sm font-medium">Aún no hay cotizaciones guardadas</p>
               <button onClick={handleNueva} className="mt-2 text-sm font-bold text-red-400 hover:text-red-300 underline decoration-dotted underline-offset-4">Crear la primera</button>
             </div>
@@ -390,7 +390,7 @@ export default function CotizacionesPage({ socket }: { socket: Socket | null }) 
                         className={fieldCls}
                       />
                     ) : (
-                      <div className={`${fieldCls} bg-zinc-900/50 text-zinc-600 text-center cursor-not-allowed`}>—</div>
+                      <div className={`${fieldCls} bg-zinc-900/50 text-zinc-500 text-center cursor-not-allowed`}>—</div>
                     )}
                   </div>
                 </div>
@@ -442,7 +442,7 @@ export default function CotizacionesPage({ socket }: { socket: Socket | null }) 
                       <div key={i} className="rounded-xl border border-zinc-800/60 bg-zinc-950/40 overflow-hidden">
                         <div className="flex items-start justify-between gap-3 px-4 py-3 bg-zinc-900/40 border-b border-zinc-800/40">
                           <div className="min-w-0">
-                            <p className="text-[10px] font-mono text-zinc-500">{it.codigo}</p>
+                            <p className="text-xs font-mono text-zinc-500">{it.codigo}</p>
                             <p className="text-sm font-bold text-zinc-100 truncate">{it.descripcion}</p>
                           </div>
                           <button onClick={() => quitarItem(i)} className="w-7 h-7 shrink-0 rounded-lg bg-red-950/30 hover:bg-red-900/40 text-red-400 flex items-center justify-center transition-colors" title="Quitar ítem" aria-label="Quitar ítem"><X className="w-3.5 h-3.5" /></button>
@@ -515,7 +515,7 @@ export default function CotizacionesPage({ socket }: { socket: Socket | null }) 
                 <button onClick={() => setZoom((z) => Math.max(0.3, z - 0.15))} className="w-7 h-7 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-sm font-bold flex items-center justify-center" aria-label="Alejar"><Minus className="w-3.5 h-3.5" /></button>
                 <span className="text-xs font-bold text-zinc-400 w-12 text-center">{Math.round(zoom * 100)}%</span>
                 <button onClick={() => setZoom((z) => Math.min(2.5, z + 0.15))} className="w-7 h-7 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-300 text-sm font-bold flex items-center justify-center" aria-label="Acercar"><Plus className="w-3.5 h-3.5" /></button>
-                <button onClick={() => setZoom(1)} className="px-2 h-7 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 text-[10px] font-bold">Ajustar</button>
+                <button onClick={() => setZoom(1)} className="px-2 h-7 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 text-xs font-bold">Ajustar</button>
               </div>
             </div>
             <div ref={previewRef} className="bg-zinc-950 border border-zinc-800/60 rounded-2xl overflow-auto" style={{ height: `${A4_HEIGHT_PX * baseScale + 32}px`, maxHeight: "85vh" }}>

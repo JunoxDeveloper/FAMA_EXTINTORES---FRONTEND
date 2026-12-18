@@ -259,6 +259,7 @@ export default function ServicioDetalleView({
             </div>
 
             <AsociarExtintorModal
+                tema="claro"
                 isOpen={asociarModal}
                 disponibles={extintoresDisponibles}
                 onClose={() => setAsociarModal(false)}

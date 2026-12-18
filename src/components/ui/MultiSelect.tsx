@@ -109,7 +109,7 @@ export function MultiSelect({
             )}
 
             {selected.length > 0 && (
-                <p className={`text-[10px] ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
+                <p className={`text-xs ${isDark ? "text-zinc-500" : "text-zinc-400"}`}>
                     Seleccionados: {selected.join(", ")}
                 </p>
             )}

@@ -2,6 +2,7 @@ import { useState, type Dispatch, type SetStateAction } from "react";
 import type { Socket } from "socket.io-client";
 import { LoaderCircle, Package, Pencil, Save, X } from "lucide-react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { InventarioItem } from "../../../types";
 import { PESOS_GAL, PESOS_KG, PESOS_LB, PESOS_LT } from "../../../constants";
 import { CreatableSelect } from "../../../components/ui/CreatableSelect";
@@ -100,6 +101,7 @@ export default function InventarioModal({ isOpen, form, setForm, onClose, onSave
   const [unidad, setUnidad] = useState<"KG" | "LB" | "LT" | "GAL">(() => parsePeso(form?.peso || "").unidad);
 
   useTeclaEscape(isOpen && !saving, onClose);
+  useBloqueoScroll(isOpen);
 
   if (!isOpen || !form) return null;
 
@@ -138,7 +140,7 @@ export default function InventarioModal({ isOpen, form, setForm, onClose, onSave
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label={form.id ? "Editar producto" : "Nuevo producto"}>
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-4xl max-h-[92vh] overflow-y-auto shadow-2xl">
         <div className="px-8 py-5 border-b border-zinc-800 flex items-center justify-between sticky top-0 bg-zinc-900 z-10">
           <h3 className="text-xl font-bold text-white flex items-center gap-2.5">{form.id ? <Pencil className="w-5 h-5 text-red-500" /> : <Package className="w-5 h-5 text-red-500" />}{form.id ? "Editar Producto" : "Nuevo Producto"}</h3>

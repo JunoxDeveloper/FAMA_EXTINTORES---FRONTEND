@@ -78,7 +78,7 @@ export default function HistorialMesView({ anio, mes, servicios, savingServicio,
                                 <div className="flex items-center gap-2 flex-wrap">
                                     <p className="text-sm font-bold text-zinc-800">{ordinalServicio(index + 1)} Servicio de {mesLabel} {anio}</p>
                                     {sedeNameById && (
-                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[9px] font-black uppercase tracking-wide border ${s.sedeId ? "bg-zinc-100 border-zinc-200 text-zinc-500" : "bg-sky-50 border-sky-200 text-sky-600"}`}>
+                                        <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-black uppercase tracking-wide border ${s.sedeId ? "bg-zinc-100 border-zinc-200 text-zinc-500" : "bg-sky-50 border-sky-200 text-sky-600"}`}>
                                             {s.sedeId ? <Building className="w-3 h-3" /> : <FolderClock className="w-3 h-3" />}
                                             {s.sedeId ? (sedeNameById[s.sedeId] || "Sede") : "Sin sede"}
                                         </span>

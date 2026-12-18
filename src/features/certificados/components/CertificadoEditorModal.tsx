@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import CampoDistrito from "../../../components/ui/CampoDistrito";
 import { createPortal } from "react-dom";
 import { Check, CircleCheck, Copy, Eye, FilePen, FilePlus2, Globe, LoaderCircle, Pencil, Pin, Printer, RotateCcw, Save, Settings2, TriangleAlert, X } from "lucide-react";
@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 import { enlaceWeb } from "../utils/web";
 import { CONTENEDOR_IMPRESION } from "../hooks/useCertificadoEditor";
 import CertificadoTemplate from "./CertificadoTemplate";
-import { construirParrafoAutomatico, sanitizarHtmlBold } from "../utils/parrafo";
+import { construirParrafoAutomatico } from "../utils/parrafo";
 import CertificadoPreview from "./CertificadoPreview";
 import type { CertificadoDatos, DisenoCertificado, TipoCertificado, TipoIdentificacion } from "../types";
 import { PQS_TIPO_LABEL, PQS_VARIANTES } from "../utils/agentes";
@@ -16,6 +16,8 @@ import { construirEtiquetaHoja } from "../utils/hojas";
 import { type HojaMeta } from "../types";
 import { MESES } from "../../../constants";
 import { ModalSection, ModalField, modalInput } from "../../../components/ui/ModalCampos";
+import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 interface Props {
   isOpen: boolean;
@@ -93,97 +95,7 @@ const PASOS: { titulo: string }[] = [
   { titulo: "Columnas" },
 ];
 
-function Segmented<T extends string>({ value, onChange, options }: { value: T; onChange: (v: T) => void; options: { value: T; label: string }[] }) {
-  return (
-    <div className="grid gap-1 bg-zinc-950 border border-zinc-800 rounded-xl p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
-      {options.map((opt) => (
-        <button
-          key={opt.value}
-          type="button"
-          onClick={() => onChange(opt.value)}
-          className={`px-2 py-2 rounded-lg text-[11px] font-bold leading-tight transition-all ${value === opt.value ? "bg-red-700 text-white shadow-sm" : "text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900"}`}
-        >
-          {opt.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-function ColumnaChip({ activa, label, ayuda, onToggle }: { activa: boolean; label: string; ayuda: string; onToggle: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onToggle}
-      title={ayuda}
-      className={`flex items-center gap-1.5 pl-1.5 pr-3 py-1.5 rounded-full text-xs font-bold border transition-all ${activa ? "bg-red-700/90 border-red-600 text-white shadow-sm" : "bg-zinc-950 border-zinc-800 text-zinc-400 hover:border-zinc-700 hover:text-zinc-200"}`}
-    >
-      <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] shrink-0 ${activa ? "bg-white text-red-700" : "border border-zinc-600"}`}>
-        {activa && <Check className="w-3 h-3" strokeWidth={3} />}
-      </span>
-      {label}
-    </button>
-  );
-}
-
-function EditorParrafo({ valorInicial, onChange }: { valorInicial: string; onChange: (html: string) => void }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const cambioPropio = useRef(false);
-  const [negritaActiva, setNegritaActiva] = useState(false);
-
-  useEffect(() => {
-    if (!ref.current) return;
-    if (cambioPropio.current) {
-      cambioPropio.current = false;
-      return;
-    }
-    ref.current.innerHTML = valorInicial;
-  }, [valorInicial]);
-
-  const actualizarEstadoNegrita = () => {
-    try { setNegritaActiva(document.queryCommandState("bold")); } catch { }
-  };
-
-  const handleInput = () => {
-    if (!ref.current) return;
-    const html = sanitizarHtmlBold(ref.current.innerHTML);
-    cambioPropio.current = true;
-    onChange(html);
-    actualizarEstadoNegrita();
-  };
-
-  const aplicarNegrita = () => {
-    ref.current?.focus();
-    document.execCommand("bold");
-    handleInput();
-  };
-
-  return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-1 bg-zinc-950 border border-zinc-800 rounded-xl p-1.5 w-fit">
-        <button
-          type="button"
-          onMouseDown={(e) => e.preventDefault()}
-          onClick={aplicarNegrita}
-          title="Negrita (aplica al texto seleccionado)"
-          className={`w-9 h-9 rounded-lg flex items-center justify-center font-serif text-base font-black transition-all ${negritaActiva ? "bg-red-700 text-white" : "bg-zinc-800 text-zinc-200 hover:bg-zinc-700"}`}
-        >
-          B
-        </button>
-        <span className="text-[10px] text-zinc-500 px-2">Selecciona texto y pulsa para poner o quitar negrita</span>
-      </div>
-      <div
-        ref={ref}
-        contentEditable
-        suppressContentEditableWarning
-        onInput={handleInput}
-        onMouseUp={actualizarEstadoNegrita}
-        onKeyUp={actualizarEstadoNegrita}
-        className="min-h-32 rounded-xl border border-zinc-800 bg-zinc-950 px-3.5 py-2.5 text-sm text-zinc-100 leading-relaxed focus:outline-none focus:border-red-600"
-      />
-    </div>
-  );
-}
+import { ColumnaChip, EditorParrafo, Segmented } from "./CertificadoEditorPiezas";
 
 export default function CertificadoEditorModal({
   isOpen, onClose, datos, onChange, filtroAgente, onCambiarFiltroAgente, filtroEstado, onCambiarFiltroEstado, estadosDisponibles,
@@ -216,6 +128,9 @@ export default function CertificadoEditorModal({
   useEffect(() => {
     setConfirmarActualizarPlantilla(false);
   }, [hojaActivaIdx]);
+
+  useTeclaEscape(isOpen && !guardandoCertificado, onClose);
+  useBloqueoScroll(isOpen);
 
   if (!isOpen) return null;
 
@@ -277,7 +192,7 @@ export default function CertificadoEditorModal({
       : "text-emerald-400 bg-emerald-950/30 border-emerald-900/40";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 print:hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 print:hidden" role="dialog" aria-modal="true" aria-label={modoEdicion ? "Editar certificado" : "Crear certificado"}>
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-340 max-h-[92vh] flex flex-col shadow-2xl">
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <div>
@@ -360,7 +275,7 @@ export default function CertificadoEditorModal({
                               Cancelar
                             </button>
                           </div>
-                          <p className="text-[10px] text-zinc-500">Para no afectar las otras hojas, escribe un nombre abajo y usa "Guardar" para crear una plantilla independiente.</p>
+                          <p className="text-xs text-zinc-500">Para no afectar las otras hojas, escribe un nombre abajo y usa "Guardar" para crear una plantilla independiente.</p>
                         </div>
                       )}
                       {onGuardarPlantilla && (
@@ -397,7 +312,7 @@ export default function CertificadoEditorModal({
                       <span className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black transition-all ${activo ? "bg-red-700 text-white shadow-md shadow-red-900/30" : completado ? "bg-emerald-800/70 text-emerald-100" : "bg-zinc-800 text-zinc-500 group-hover:bg-zinc-700"}`}>
                         {completado ? <Check className="w-3.5 h-3.5" strokeWidth={3} /> : i + 1}
                       </span>
-                      <span className={`text-[9px] font-bold leading-tight text-center transition-colors ${activo ? "text-zinc-200" : "text-zinc-600 group-hover:text-zinc-400"}`}>{paso.titulo}</span>
+                      <span className={`text-xs font-bold leading-tight text-center transition-colors ${activo ? "text-zinc-200" : "text-zinc-600 group-hover:text-zinc-400"}`}>{paso.titulo}</span>
                     </button>
                   );
                 })}
@@ -558,7 +473,7 @@ export default function CertificadoEditorModal({
                         valorInicial={datos.parrafoPersonalizado || ""}
                         onChange={(html) => onChange({ parrafoPersonalizado: html })}
                       />
-                      <p className="text-[10px] text-zinc-600 -mt-1">Los cambios en RUC, ubicación, tipo de agente, normas y etiquetas se siguen reflejando aquí automáticamente, incluso si editas el texto.</p>
+                      <p className="text-xs text-zinc-600 -mt-1">Los cambios en RUC, ubicación, tipo de agente, normas y etiquetas se siguen reflejando aquí automáticamente, incluso si editas el texto.</p>
                       <button
                         onClick={() => { onChange({ parrafoPersonalizado: "" }); setEditandoParrafo(false); }}
                         className="self-start text-[11px] font-bold text-zinc-400 hover:text-zinc-200 flex items-center gap-1.5"
@@ -662,7 +577,7 @@ export default function CertificadoEditorModal({
             <ModalSection title="Columnas de la Tabla">
               <div className="flex flex-col gap-4">
                 <div className="flex flex-col gap-1.5">
-                  <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Agregar columnas opcionales</span>
+                  <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Agregar columnas opcionales</span>
                   <div className="flex flex-wrap gap-1.5">
                     {(esPH ? COLUMNAS_OPCIONALES.filter((c) => c.key !== "marca") : COLUMNAS_OPCIONALES).map((c) => (
                       <ColumnaChip

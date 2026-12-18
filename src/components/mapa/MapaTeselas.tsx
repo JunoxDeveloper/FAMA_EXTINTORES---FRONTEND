@@ -35,7 +35,7 @@ export default function MapaTeselas({ marcadores, usuario, linea, rastro, onMarc
   const [tam, setTam] = useState({ w: 0, h: 0 });
   const [vista, setVista] = useState<{ centro: Punto; zoom: number }>(() => ({ centro: { lat: -12.05, lng: -77.04 }, zoom: 12 }));
   const vistaRef = useRef(vista);
-  vistaRef.current = vista;
+  useEffect(() => { vistaRef.current = vista; }, [vista]);
   const punteros = useRef(new Map<number, { x: number; y: number }>());
   const gesto = useRef<{ movido: boolean; inicio: { x: number; y: number }; pellizco?: { d0: number; z0: number } } | null>(null);
   const ultimoToque = useRef(0);
@@ -227,7 +227,7 @@ export default function MapaTeselas({ marcadores, usuario, linea, rastro, onMarc
             aria-label={m.etiqueta || "Extintor"}
           >
             {m.etiqueta && (
-              <span className={`mb-0.5 px-1.5 py-0.5 rounded-md text-[10px] font-black whitespace-nowrap shadow ${m.seleccionado ? "bg-white text-zinc-900" : "bg-zinc-900/80 text-white"}`}>{m.etiqueta}</span>
+              <span className={`mb-0.5 px-1.5 py-0.5 rounded-md text-xs font-black whitespace-nowrap shadow ${m.seleccionado ? "bg-white text-zinc-900" : "bg-zinc-900/80 text-white"}`}>{m.etiqueta}</span>
             )}
             <span className={`rounded-full border-2 border-white shadow-lg ${m.seleccionado ? "w-5 h-5" : "w-3.5 h-3.5"}`} style={{ background: m.color || COLOR_DEFECTO }} />
           </button>
@@ -255,7 +255,7 @@ export default function MapaTeselas({ marcadores, usuario, linea, rastro, onMarc
 
       {children}
 
-      <span className="absolute right-1 bottom-1 z-40 px-1.5 py-0.5 rounded bg-black/50 text-[9px] text-white/80 pointer-events-none">{ATRIBUCION}</span>
+      <span className="absolute right-1 bottom-1 z-40 px-1.5 py-0.5 rounded bg-black/50 text-xs text-white/80 pointer-events-none">{ATRIBUCION}</span>
     </div>
   );
 }

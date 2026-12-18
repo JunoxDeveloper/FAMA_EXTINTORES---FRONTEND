@@ -5,6 +5,7 @@ import type { Extintor, Servicio, TrasladoSede } from "../../../types";
 import ExtintorCard from "./ExtintorCard";
 import ExtintorHistorialModal from "./ExtintorHistorialModal";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import { useLectorQR } from "./useLectorQR";
 import { rastreoUbicacion } from "../ubicacion/rastreoUbicacion";
 import { useRastreoUbicacion } from "../ubicacion/useUbicacion";
@@ -98,6 +99,7 @@ export default function EscanearQRModal({
     };
 
     useTeclaEscape(isOpen && !historialAbierto, handleClose);
+    useBloqueoScroll(isOpen);
 
     if (!isOpen) return null;
 
@@ -105,7 +107,7 @@ export default function EscanearQRModal({
     const sedeNameById = resultado?.sede ? { [resultado.sede.id]: resultado.sede.nombre } : {};
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-label="Escanear QR">
             <div className="bg-white rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
                 <div className="px-5 py-4 border-b border-zinc-100 flex items-center justify-between shrink-0">
                     <h3 className="text-base font-black text-zinc-800 flex items-center gap-2"><ScanQrCode className="w-5 h-5 text-red-600" />Escanear QR</h3>

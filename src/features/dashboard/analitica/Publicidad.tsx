@@ -114,7 +114,7 @@ function Resumen({ inf, dias, $, irA }: { inf: Informe; dias: number; $: Fmt; ir
           <ul className="flex flex-col gap-2">
             {recs.map((r, i) => (
               <li key={i} className="flex gap-3 rounded-xl bg-zinc-900/50 p-3">
-                <span className={`shrink-0 h-fit px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${r.prioridad === "alta" ? "bg-red-900/60 text-red-200" : r.prioridad === "media" ? "bg-amber-900/50 text-amber-200" : "bg-zinc-800 text-zinc-300"}`}>{r.prioridad}</span>
+                <span className={`shrink-0 h-fit px-2 py-0.5 rounded-md text-xs font-black uppercase ${r.prioridad === "alta" ? "bg-red-900/60 text-red-200" : r.prioridad === "media" ? "bg-amber-900/50 text-amber-200" : "bg-zinc-800 text-zinc-300"}`}>{r.prioridad}</span>
                 <div className="min-w-0">
                   <p className="text-sm font-bold text-zinc-100">{r.titulo} <span className="text-[11px] font-bold text-zinc-500">· {r.plataforma}</span></p>
                   <p className="text-xs text-zinc-400 mt-0.5">{r.detalle}</p>
@@ -252,7 +252,7 @@ function GoogleAds({ g, serie, dias, $ }: { g: any; serie: any[]; dias: number; 
         <Tabla filas={a.terminos as any[]} buscar={(x) => x.termino} vacio="Google aún no reporta términos para este periodo." cols={[
           { t: "Término de búsqueda", v: (x) => <span>{x.termino}<span className="block text-[11px] text-zinc-500">{[x.grupo, x.estado].filter(Boolean).join(" · ")}</span></span>, orden: (x) => x.termino, ancho: true },
           ...colsGoogle<any>($),
-          { t: "¿Negativa?", v: (x) => x.sugerirNegativa ? <span className="px-2 py-0.5 rounded-md bg-red-900/50 text-red-200 text-[10px] font-black">Sugerida</span> : null, orden: (x) => (x.sugerirNegativa ? 1 : 0), der: true },
+          { t: "¿Negativa?", v: (x) => x.sugerirNegativa ? <span className="px-2 py-0.5 rounded-md bg-red-900/50 text-red-200 text-xs font-black">Sugerida</span> : null, orden: (x) => (x.sugerirNegativa ? 1 : 0), der: true },
         ]} />
       </Bloque>
       <Bloque titulo="Anuncios" icono={Megaphone}>
@@ -320,10 +320,10 @@ function MapaCalor({ celdas, $ }: { celdas: { dia: string; orden: number; hora: 
       <div className="overflow-x-auto">
         <div className="grid gap-[2px] min-w-[560px]" style={{ gridTemplateColumns: "32px repeat(24, minmax(0, 1fr))" }}>
           <span />
-          {Array.from({ length: 24 }, (_, h) => <span key={h} className="text-[9px] text-zinc-500 text-center">{h % 3 === 0 ? h : ""}</span>)}
+          {Array.from({ length: 24 }, (_, h) => <span key={h} className="text-xs text-zinc-500 text-center">{h % 3 === 0 ? h : ""}</span>)}
           {DIAS_SEMANA.map((d, i) => (
             <div key={d} className="contents">
-              <span className="text-[10px] font-bold text-zinc-400 self-center">{d}</span>
+              <span className="text-xs font-bold text-zinc-400 self-center">{d}</span>
               {Array.from({ length: 24 }, (_, h) => {
                 const c = mapa.get(`${i}-${h}`);
                 const v = c ? c[met] : 0;
@@ -503,7 +503,7 @@ function HorasMeta({ horas, $ }: { horas: { hora: number; gasto: number; impresi
           return <span key={h} className="flex-1 rounded-t-sm bg-indigo-500/80 hover:bg-indigo-400" style={{ height: `${Math.max(2, (v / max) * 100)}%` }} title={`${String(h).padStart(2, "0")}:00 · ${x ? `${$(x.gasto)} · ${num(x.mensajes)} conversaciones · ${num(x.clics)} clics` : "sin datos"}`} />;
         })}
       </div>
-      <div className="flex gap-[3px]">{Array.from({ length: 24 }, (_, h) => <span key={h} className="flex-1 text-center text-[9px] text-zinc-500">{h % 3 === 0 ? h : ""}</span>)}</div>
+      <div className="flex gap-[3px]">{Array.from({ length: 24 }, (_, h) => <span key={h} className="flex-1 text-center text-xs text-zinc-500">{h % 3 === 0 ? h : ""}</span>)}</div>
     </div>
   );
 }

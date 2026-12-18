@@ -6,6 +6,7 @@ import {
 } from "lucide-react";
 import ProductoWebForm from "./ProductoWebForm";
 import MenuMas from "../../../../components/ui/MenuMas";
+import { confirmar } from "../../../../components/ui/Notificaciones";
 import { SITIO_WEB, emitir, urlImagen, useProductosWeb, useSitioWeb, type ProductoWebResumen } from "./useProductosWeb";
 
 const UNIDAD: Record<string, string> = { lb: "lbs", kg: "kg", gal: "gal", L: "L" };
@@ -118,9 +119,15 @@ export default function ProductosWebPage({ socket }: { socket: Socket | null }) 
     const r = await accion("web:producto:duplicar", { id: p.id }, "Copia creada (oculta). Edítala y actívala.");
     if (r?.producto?.id) setEditando(r.producto.id);
   };
-  const eliminar = (p: ProductoWebResumen) => {
-    if (!window.confirm(`¿Eliminar "${p.name}" del catálogo web?\n\nSi solo quieres que no se vea, usa "Ocultar". Eliminarlo no se puede deshacer.`)) return;
-    accion("web:producto:eliminar", { id: p.id }, "Producto eliminado");
+  const eliminar = async (p: ProductoWebResumen) => {
+    const ok = await confirmar({
+      titulo: `¿Eliminar "${p.name}" del catálogo web?`,
+      mensaje: 'Si solo quieres que no se vea, usa "Ocultar". Eliminarlo no se puede deshacer.',
+      textoConfirmar: "Eliminar",
+      peligro: true,
+    });
+    if (!ok) return;
+    await accion("web:producto:eliminar", { id: p.id }, "Producto eliminado");
   };
 
   return (
@@ -152,8 +159,8 @@ export default function ProductosWebPage({ socket }: { socket: Socket | null }) 
       {loading && !productos.length ? (
         <div className="flex items-center justify-center py-20"><LoaderCircle className="w-6 h-6 text-red-500 animate-spin" /></div>
       ) : lista.length === 0 ? (
-        <div className="text-center py-20 text-zinc-600 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
-          <PackageSearch className="w-12 h-12 mb-3 mx-auto text-zinc-700" strokeWidth={1.5} />
+        <div className="text-center py-20 text-zinc-500 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
+          <PackageSearch className="w-12 h-12 mb-3 mx-auto text-zinc-600" strokeWidth={1.5} />
           <p className="text-sm font-medium">No hay productos en esta vista.</p>
         </div>
       ) : (

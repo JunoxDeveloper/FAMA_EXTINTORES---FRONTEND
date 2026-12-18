@@ -244,7 +244,7 @@ export default function EmpresasPage({ socket, role, modo = "clientes" }: { sock
                 placeholder="Buscar por nombre, RUC o solicitante..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-10 py-2.5 text-sm font-medium text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all shadow-inner"
+                className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-10 py-2.5 text-sm font-medium text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all shadow-inner"
               />
               {search && (
                 <button onClick={() => setSearch("")} className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800" aria-label="Limpiar búsqueda">
@@ -299,7 +299,7 @@ export default function EmpresasPage({ socket, role, modo = "clientes" }: { sock
           </div>
         ) : filteredFinal.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-4 py-24 text-zinc-500 bg-zinc-900/20 rounded-3xl border border-dashed border-zinc-800 mt-4">
-            <Building2 className="w-16 h-16 text-zinc-700" strokeWidth={1.5} />
+            <Building2 className="w-16 h-16 text-zinc-600" strokeWidth={1.5} />
             <p className="text-base font-medium">
               {hayFiltros ? "No se encontraron resultados para tu búsqueda." : "Aún no hay empresas registradas en el sistema."}
             </p>

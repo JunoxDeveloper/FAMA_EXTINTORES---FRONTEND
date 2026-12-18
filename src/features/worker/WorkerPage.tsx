@@ -288,7 +288,7 @@ export default function WorkerPage({ user, onLogout }: { user: Usuario; onLogout
   const mostrarTabs = activeId && view !== "home" && !["historialMes", "servicio", "form", "inspecciones"].includes(view);
 
   return (
-    <div className="app-workers flex flex-col h-dvh w-full bg-zinc-50/50 shadow-2xl relative" style={{ fontFamily: "'Instrument Sans', 'SF Pro Display', system-ui, sans-serif" }}>
+    <div className="app-workers flex flex-col h-dvh w-full bg-zinc-50/50 shadow-2xl relative">
 
       <header className="relative flex items-center justify-between px-5 md:px-8 bg-linear-to-r from-red-800 to-red-700 shrink-0 h-16 md:h-20 shadow-md z-20">
         <div className="flex items-center justify-start gap-4 z-10 w-1/3">
@@ -308,7 +308,7 @@ export default function WorkerPage({ user, onLogout }: { user: Usuario; onLogout
           <div className="text-white font-black text-2xl md:text-3xl tracking-[4px] leading-none drop-shadow-sm">
             FAMA
           </div>
-          <div className="text-red-200 text-[9px] md:text-[10px] font-bold tracking-[5px] uppercase mt-1 opacity-90">
+          <div className="text-red-200 text-xs md:text-xs font-bold tracking-[5px] uppercase mt-1 opacity-90">
             Extintores
           </div>
         </div>
@@ -563,6 +563,7 @@ export default function WorkerPage({ user, onLogout }: { user: Usuario; onLogout
       </main>
 
       <TrasladoSedeModal
+        tema="claro"
         isOpen={!!trasladoExtintor}
         extintorNombre={trasladoExtintor?.nSerie || "S/N"}
         sedeOrigenNombre={trasladoExtintor?.sedeId ? (sedeNameById[trasladoExtintor.sedeId] || "—") : "Sin sede"}

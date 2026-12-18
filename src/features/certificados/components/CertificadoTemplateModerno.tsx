@@ -13,7 +13,7 @@ const ROJO = "#C8102E";
 const TINTA = "#111827";
 
 const estiloTabla = (columnas: number): EstiloTabla => ({
-  tabla: `w-full border-collapse text-center ${columnas > 11 ? "text-[9px]" : columnas > 9 ? "text-[9.5px]" : "text-[10.5px]"}`,
+  tabla: `w-full border-collapse text-center ${columnas > 11 ? "text-xs" : columnas > 9 ? "text-[9.5px]" : "text-[10.5px]"}`,
   thead: "font-bold text-[#111827] bg-[#f3f4f6]",
   th: "border border-[#d1d5db] border-b-2 border-b-[#C8102E] px-[0.8mm] py-[1.1mm] align-middle leading-tight",
   td: "border border-[#e5e7eb] px-[0.8mm] py-[0.6mm] whitespace-nowrap",
@@ -48,12 +48,12 @@ export default function CertificadoTemplateModerno({ datos, id, codigoWeb }: Pro
                 <img src="/images/fama-logo.png" alt="Fama Extintores" className="h-[14mm] w-auto object-contain" />
                 <div className="leading-[1.4] border-l-2 border-[#e5e7eb] pl-[4mm]">
                   <p className="text-[15px] font-bold tracking-wide" style={{ color: TINTA }}>LA FAMA DEL EXTINGUIDOR E.I.R.L.</p>
-                  <p className="text-[10px] text-[#4b5563]">Venta, recarga y mantenimiento de extintores y material contra incendio</p>
-                  <p className="text-[10px] text-[#4b5563]">
+                  <p className="text-xs text-[#4b5563]">Venta, recarga y mantenimiento de extintores y material contra incendio</p>
+                  <p className="text-xs text-[#4b5563]">
                     <span className="font-bold" style={{ color: ROJO }}>R.U.C. N° 20213431022</span> · Jr. Martín Aranguri 924, Urb. Santa Luzmila, Comas
                   </p>
-                  <p className="text-[10px] text-[#4b5563]">Tel. 536-4958 · Cel. 999 916 061 / 941 982 970</p>
-                  <p className="text-[10px] font-bold text-[#374151]">Proveedor homologado por SGS · Miembro de ASNEEX</p>
+                  <p className="text-xs text-[#4b5563]">Tel. 536-4958 · Cel. 999 916 061 / 941 982 970</p>
+                  <p className="text-xs font-bold text-[#374151]">Proveedor homologado por SGS · Miembro de ASNEEX</p>
                 </div>
                 <img src="/images/logo-sgs.png" alt="Proveedor homologado por SGS" className="h-[19mm] w-auto object-contain" />
               </header>
@@ -105,8 +105,8 @@ export default function CertificadoTemplateModerno({ datos, id, codigoWeb }: Pro
               </div>
 
               <section className="mx-[14mm] mt-[3mm] mb-[3mm] grid grid-cols-[1fr_58mm] items-end gap-[6mm]">
-                <div className="rounded-[2mm] bg-[#f8fafc] px-[4mm] py-[2.5mm] text-[10px] leading-[1.45] text-justify" style={{ borderLeft: `1.2mm solid ${ROJO}` }}>
-                  <p className="mb-[1.2mm] text-[10px] font-bold uppercase tracking-[0.08em]" style={{ color: TINTA }}>Condiciones de la garantía</p>
+                <div className="rounded-[2mm] bg-[#f8fafc] px-[4mm] py-[2.5mm] text-xs leading-[1.45] text-justify" style={{ borderLeft: `1.2mm solid ${ROJO}` }}>
+                  <p className="mb-[1.2mm] text-xs font-bold uppercase tracking-[0.08em]" style={{ color: TINTA }}>Condiciones de la garantía</p>
                   <p><TextoGarantia esSingular={esSingular} /></p>
                   <p className="mt-[1.5mm]"><TextoInspeccion /></p>
                 </div>

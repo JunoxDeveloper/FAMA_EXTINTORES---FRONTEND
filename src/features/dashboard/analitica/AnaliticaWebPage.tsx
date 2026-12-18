@@ -169,7 +169,7 @@ export default function AnaliticaWebPage({ socket }: { socket: Socket | null }) 
         </div>
         <div className="flex flex-wrap gap-2">
           <button onClick={() => setVerConexiones((v) => !v)} className={btn2}>
-            <Settings2 className="w-4 h-4" />Conexiones{conError.length > 0 && <span className="grid size-5 place-items-center rounded-full bg-red-700 text-[10px] text-white">{conError.length}</span>}
+            <Settings2 className="w-4 h-4" />Conexiones{conError.length > 0 && <span className="grid size-5 place-items-center rounded-full bg-red-700 text-xs text-white">{conError.length}</span>}
           </button>
           <button onClick={exportar} disabled={exportando || !inf} className={btn2} title="Descarga el informe completo del periodo en un archivo">
             {exportando ? <LoaderCircle className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}Exportar
@@ -201,7 +201,7 @@ export default function AnaliticaWebPage({ socket }: { socket: Socket | null }) 
                     {!f.configurado || error ? <CircleAlert className="w-4 h-4" /> : <CircleCheck className="w-4 h-4" />}
                   </span>
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-black text-white">{NOMBRE[f.fuente]}{f.opcional && <span className="ml-1.5 text-[10px] font-bold text-zinc-500">OPCIONAL</span>}</p>
+                    <p className="text-sm font-black text-white">{NOMBRE[f.fuente]}{f.opcional && <span className="ml-1.5 text-xs font-bold text-zinc-500">OPCIONAL</span>}</p>
                     <p className="text-[11px] text-zinc-400 mt-0.5 break-words">
                       {!f.configurado ? `Falta ${f.falta} en el .env` : error ? f.ultima?.mensaje : f.hasta ? `Datos del ${f.desde} al ${f.hasta}` : "Sin datos: pulsa Sincronizar"}
                     </p>
@@ -387,7 +387,7 @@ const colPos: Col<Q> = {
     <span className="inline-flex items-center gap-1.5">
       {pos(q.posicion)}
       {q.posicionPrev !== null && q.posicion !== null && Math.abs(q.posicion - q.posicionPrev) >= 0.5 && (
-        <span className={`text-[10px] font-black ${q.posicion < q.posicionPrev ? "text-emerald-400" : "text-red-400"}`}>{q.posicion < q.posicionPrev ? "▲" : "▼"}{Math.abs(q.posicion - q.posicionPrev).toFixed(1)}</span>
+        <span className={`text-xs font-black ${q.posicion < q.posicionPrev ? "text-emerald-400" : "text-red-400"}`}>{q.posicion < q.posicionPrev ? "▲" : "▼"}{Math.abs(q.posicion - q.posicionPrev).toFixed(1)}</span>
       )}
     </span>
   ),
@@ -408,7 +408,7 @@ function Busquedas({ inf, conMarca, setConMarca }: { inf: Informe; conMarca: boo
           <Tabla filas={inf.gsc.canibalizacion as any[]} max={8} vacio="Ninguna: cada búsqueda tiene una sola página."
             cols={[
               { t: "Búsqueda", v: (c) => c.consulta, ancho: true },
-              { t: "Páginas (apariciones · posición)", v: (c) => <div className="flex flex-col gap-0.5">{c.paginas.map((x: any) => <span key={x.pagina} className="text-zinc-400 text-xs">{x.pagina} <span className="text-zinc-600">({num(x.impresiones)} · {pos(x.posicion)})</span></span>)}</div> },
+              { t: "Páginas (apariciones · posición)", v: (c) => <div className="flex flex-col gap-0.5">{c.paginas.map((x: any) => <span key={x.pagina} className="text-zinc-400 text-xs">{x.pagina} <span className="text-zinc-500">({num(x.impresiones)} · {pos(x.posicion)})</span></span>)}</div> },
             ]} />
         </Bloque>
       </div>

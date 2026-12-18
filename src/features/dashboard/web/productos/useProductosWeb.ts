@@ -105,15 +105,9 @@ export const urlImagen = (src: string | null | undefined) => {
   return SITIO_WEB + src;
 };
 
-export const emitir = <T,>(socket: Socket, evento: string, datos: unknown = {}, timeout = 30000) =>
-  new Promise<T>((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error("El servidor no respondió")), timeout);
-    socket.emit(evento, datos, (res: any) => {
-      clearTimeout(t);
-      if (res?.success) resolve(res as T);
-      else reject(new Error(res?.error || "Error del servidor"));
-    });
-  });
+import { emitir } from "../../../../utils/socket";
+
+export { emitir };
 
 export async function prepararImagen(file: File): Promise<string> {
   if (!file.type.startsWith("image/")) throw new Error("El archivo no es una imagen");

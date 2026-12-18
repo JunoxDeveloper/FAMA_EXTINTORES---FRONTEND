@@ -62,7 +62,7 @@ export default function VozAprendizajePage({ socket, catalogs, role }: { socket:
     if (role !== "boss") {
         return (
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 text-center text-sm text-zinc-400 max-w-lg flex flex-col items-center gap-3">
-                <Lock className="w-6 h-6 text-zinc-600" />
+                <Lock className="w-6 h-6 text-zinc-500" />
                 Esta sección solo está disponible para el usuario Boss.
             </div>
         );
@@ -154,12 +154,12 @@ export default function VozAprendizajePage({ socket, catalogs, role }: { socket:
                 <div className="flex flex-col gap-2">
                     {filas.map((f) => (
                         <div key={f.id} className="bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
-                            <span className="text-[10px] font-black uppercase tracking-wider text-zinc-500 w-20 shrink-0">{TIPO_LABEL[f.tipo] || f.tipo}</span>
+                            <span className="text-xs font-black uppercase tracking-wider text-zinc-500 w-20 shrink-0">{TIPO_LABEL[f.tipo] || f.tipo}</span>
                             <div className="flex-1 min-w-0">
                                 <p className="text-xs text-zinc-500">Se escucha</p>
                                 <p className="text-sm font-bold text-zinc-300 truncate">"{f.clave}"</p>
                             </div>
-                            <ArrowRight className="w-4 h-4 text-zinc-600 hidden sm:block shrink-0" />
+                            <ArrowRight className="w-4 h-4 text-zinc-500 hidden sm:block shrink-0" />
                             <div className="flex-1 min-w-0">
                                 <p className="text-xs text-zinc-500">Se asocia a</p>
                                 {editandoId === f.id ? (
@@ -169,7 +169,7 @@ export default function VozAprendizajePage({ socket, catalogs, role }: { socket:
                                 )}
                             </div>
                             <div className="flex items-center gap-2 shrink-0">
-                                <span className="text-[10px] text-zinc-500">{f.usos} uso{f.usos !== 1 ? "s" : ""}{f.vecesCorregido > 0 ? ` · ${f.vecesCorregido} corrección${f.vecesCorregido !== 1 ? "es" : ""}` : ""}</span>
+                                <span className="text-xs text-zinc-500">{f.usos} uso{f.usos !== 1 ? "s" : ""}{f.vecesCorregido > 0 ? ` · ${f.vecesCorregido} corrección${f.vecesCorregido !== 1 ? "es" : ""}` : ""}</span>
                                 {editandoId === f.id ? (
                                     <>
                                         <button onClick={() => guardarEdicion(f.id)} disabled={saving} className="px-2.5 py-1 rounded-lg bg-red-700 hover:bg-red-600 text-white text-xs font-bold disabled:opacity-50">Guardar</button>

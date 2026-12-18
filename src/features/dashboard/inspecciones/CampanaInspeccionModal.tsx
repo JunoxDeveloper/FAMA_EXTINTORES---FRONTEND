@@ -4,6 +4,7 @@ import type { Socket } from "socket.io-client";
 import { LoaderCircle, X } from "lucide-react";
 import type { CampanaInspeccion } from "../../../types";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 type Opcion = { id: string; razonSocial: string; sedes: { id: string; nombre: string }[] };
 
@@ -35,6 +36,7 @@ export default function CampanaInspeccionModal({ socket, campana, onClose, onGua
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState<string | null>(null);
   useTeclaEscape(true, onClose);
+  useBloqueoScroll(true);
 
   useEffect(() => {
     socket.emit("insp:campana:opciones", {}, (res: any) => { if (res?.success) setOpciones(res.empresas || []); });
@@ -53,7 +55,7 @@ export default function CampanaInspeccionModal({ socket, campana, onClose, onGua
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/70 grid place-items-center p-4" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 bg-black/70 grid place-items-center p-4" role="dialog" aria-modal="true" aria-label={campana ? "Editar inspección" : "Habilitar inspección"}>
       <div className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-zinc-950 border border-zinc-800 p-5 flex flex-col gap-4">
         <div className="flex items-center justify-between">
           <h3 className="text-lg font-black text-white">{campana ? "Editar inspección" : "Habilitar inspección"}</h3>

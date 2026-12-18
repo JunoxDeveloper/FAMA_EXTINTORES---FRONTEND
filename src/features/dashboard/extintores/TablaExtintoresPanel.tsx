@@ -256,7 +256,7 @@ export default function TablaExtintoresPanel({ variant, onExportExcel, exporting
 
                 {filteredExt.length === 0 ? (
                     <div className="flex flex-col items-center justify-center gap-4 py-20 text-zinc-500 bg-zinc-950/20">
-                        <FireExtinguisher className="w-16 h-16 text-zinc-700" strokeWidth={1.5} />
+                        <FireExtinguisher className="w-16 h-16 text-zinc-600" strokeWidth={1.5} />
                         <p className="text-base font-medium">{hasFilters ? "No hay extintores que coincidan con los filtros aplicados." : "Aún no se han registrado extintores para esta empresa."}</p>
                         {!hasFilters && variant === "historial" && (
                             <button onClick={handleOpenAddExtintor} className="mt-2 text-sm font-bold text-red-400 hover:text-red-300 underline decoration-dotted underline-offset-4 transition-colors">
@@ -315,7 +315,7 @@ export default function TablaExtintoresPanel({ variant, onExportExcel, exporting
                                                     {esInternoDuplicado && <TriangleAlert className="w-3.5 h-3.5 inline -mt-0.5 mr-1" />}
                                                     {ext.nInterno || "—"}
                                                 </span>
-                                                {ext.area && <span className="block w-fit mt-1 px-1.5 py-0.5 rounded-md bg-sky-950/40 border border-sky-900/50 text-[10px] font-bold text-sky-300 whitespace-nowrap" title="Área">{ext.area}</span>}
+                                                {ext.area && <span className="block w-fit mt-1 px-1.5 py-0.5 rounded-md bg-sky-950/40 border border-sky-900/50 text-xs font-bold text-sky-300 whitespace-nowrap" title="Área">{ext.area}</span>}
                                             </td>
                                             <td className="px-3 py-2.5 font-medium text-zinc-300">
                                                 {ext.marca || "—"}
@@ -362,12 +362,12 @@ export default function TablaExtintoresPanel({ variant, onExportExcel, exporting
                                                             ? badges.map((b) => (
                                                                 <span
                                                                     key={b.label}
-                                                                    className={`px-2.5 py-1 rounded-md text-[10px] font-black border shadow-sm ${b.cls}`}
+                                                                    className={`px-2.5 py-1 rounded-md text-xs font-black border shadow-sm ${b.cls}`}
                                                                 >
                                                                     {b.label}
                                                                 </span>
                                                             ))
-                                                            : <span className="text-zinc-600 font-medium">—</span>}
+                                                            : <span className="text-zinc-500 font-medium">—</span>}
                                                     </div>
                                                 </td>
                                             )}
@@ -381,13 +381,13 @@ export default function TablaExtintoresPanel({ variant, onExportExcel, exporting
                                                     {ext.servicioExtra ? (
                                                         <div className="flex flex-wrap gap-1">
                                                             {ext.servicioExtra.split(",").map(s => s.trim()).filter(Boolean).map(s => (
-                                                                <span key={s} className="px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-900/40 text-amber-400 border border-amber-800 shadow-sm whitespace-nowrap">
+                                                                <span key={s} className="px-2 py-0.5 rounded-md text-xs font-black bg-amber-900/40 text-amber-400 border border-amber-800 shadow-sm whitespace-nowrap">
                                                                     {s}
                                                                 </span>
                                                             ))}
                                                         </div>
                                                     ) : (
-                                                        <span className="text-zinc-600 font-medium">—</span>
+                                                        <span className="text-zinc-500 font-medium">—</span>
                                                     )}
                                                 </td>
                                             )}
@@ -396,13 +396,13 @@ export default function TablaExtintoresPanel({ variant, onExportExcel, exporting
                                                 {ext.motivoBaja ? (
                                                     <div className="flex flex-wrap gap-1">
                                                         {ext.motivoBaja.split(",").map(m => m.trim()).filter(Boolean).map(m => (
-                                                            <span key={m} className="px-2 py-0.5 rounded-md text-[10px] font-black bg-red-900/40 text-red-400 border border-red-800 shadow-sm whitespace-nowrap">
+                                                            <span key={m} className="px-2 py-0.5 rounded-md text-xs font-black bg-red-900/40 text-red-400 border border-red-800 shadow-sm whitespace-nowrap">
                                                                 {m}
                                                             </span>
                                                         ))}
                                                     </div>
                                                 ) : (
-                                                    <span className="text-zinc-600 font-medium">—</span>
+                                                    <span className="text-zinc-500 font-medium">—</span>
                                                 )}
                                             </td>
                                             )}
@@ -417,7 +417,7 @@ export default function TablaExtintoresPanel({ variant, onExportExcel, exporting
                                                         {ext.observaciones}
                                                     </button>
                                                 ) : (
-                                                    <span className="text-zinc-600 font-medium">—</span>
+                                                    <span className="text-zinc-500 font-medium">—</span>
                                                 )}
                                             </td>
                                             )}

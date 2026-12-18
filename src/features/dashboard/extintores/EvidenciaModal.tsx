@@ -1,6 +1,7 @@
 import { useEffect, type Dispatch, type SetStateAction } from "react";
 import { Ban, Camera, ChevronLeft, ChevronRight, Download, Images, X } from "lucide-react";
 import { downloadEvidenciaAsPng } from "../../../utils/archivos";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 interface EvidenciaModalProps {
   isOpen: boolean;
@@ -32,10 +33,12 @@ export default function EvidenciaModal({
     return () => window.removeEventListener("keydown", onKey);
   }, [isOpen, list.length, onClose, setActiveIdx]);
 
+  useBloqueoScroll(isOpen);
+
   if (!isOpen) return null;
 
   return (
-  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Evidencia fotográfica">
     <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
       <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0 bg-zinc-900/50">
         <h3 className="text-lg font-black text-white flex items-center gap-2">
@@ -118,7 +121,7 @@ export default function EvidenciaModal({
           </>
         ) : (
           <div className="flex flex-col items-center justify-center gap-3 py-16 text-zinc-500">
-            <Ban className="w-12 h-12 text-zinc-700" />
+            <Ban className="w-12 h-12 text-zinc-600" />
             <p className="text-sm font-semibold">No se pudo cargar las imágenes</p>
           </div>
         )}

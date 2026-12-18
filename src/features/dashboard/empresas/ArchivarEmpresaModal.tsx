@@ -1,5 +1,6 @@
 import { Archive, LoaderCircle, X } from "lucide-react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 type Props = {
     isOpen: boolean;
@@ -10,10 +11,11 @@ type Props = {
 
 export default function ArchivarEmpresaModal({ isOpen, onClose, onArchive, saving }: Props) {
     useTeclaEscape(isOpen && !saving, onClose);
+    useBloqueoScroll(isOpen);
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Archivar empresa">
             <div className="bg-zinc-900 border border-red-900/50 rounded-2xl w-full max-w-sm shadow-2xl flex flex-col">
                 <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0 bg-red-950/10 rounded-t-2xl">
                     <h3 className="text-lg font-bold text-red-400 flex items-center gap-2">

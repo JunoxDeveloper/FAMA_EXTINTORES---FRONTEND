@@ -95,7 +95,7 @@ export default function HistorialPage() {
                   {count} servicio{count === 1 ? "" : "s"}
                 </span>
               ) : (
-                <span className="text-xs font-medium text-zinc-600">Sin registros</span>
+                <span className="text-xs font-medium text-zinc-500">Sin registros</span>
               )}
             </Link>
           );

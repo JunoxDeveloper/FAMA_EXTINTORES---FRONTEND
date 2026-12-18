@@ -2,6 +2,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { Socket } from "socket.io-client";
 import toast from "react-hot-toast";
 import { Eye, EyeOff, FileDown, ImagePlus, LoaderCircle, Move, RotateCcw, Save, Trash2, X } from "lucide-react";
+import { confirmar } from "../../../components/ui/Notificaciones";
+import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import {
   HOJA, NOMBRES_TEXTO, VARIABLES, descargarBase64, emitir, leerArchivo,
   type CampoTexto, type ClaveTexto, type Fuente, type ImagenPos, type PlantillaCertificado,
@@ -39,6 +42,8 @@ export default function PlantillaEditor({ socket }: { socket: Socket }) {
   const [cargandoVista, setCargandoVista] = useState(false);
   const hoja = useRef<HTMLDivElement>(null);
   const [escala, setEscala] = useState(3);
+  useTeclaEscape(!!vista, () => setVista(null));
+  useBloqueoScroll(!!vista);
 
   useEffect(() => {
     emitir<{ plantilla: PlantillaCertificado }>(socket, "cap:plantilla:get").then((r) => setP(r.plantilla)).catch((e) => toast.error(e.message));
@@ -108,7 +113,13 @@ export default function PlantillaEditor({ socket }: { socket: Socket }) {
   };
 
   const restablecer = async () => {
-    if (!window.confirm("¿Volver al diseño original de FAMA? Se perderán los cambios del diseño actual.")) return;
+    const ok = await confirmar({
+      titulo: "¿Volver al diseño original de FAMA?",
+      mensaje: "Se perderán los cambios del diseño actual.",
+      textoConfirmar: "Restablecer",
+      peligro: true,
+    });
+    if (!ok) return;
     try {
       const r = await emitir<{ plantilla: PlantillaCertificado }>(socket, "cap:plantilla:restablecer");
       setP(r.plantilla);
@@ -182,7 +193,7 @@ export default function PlantillaEditor({ socket }: { socket: Socket }) {
             {p.firmas.map((f, i) => f.visible && (
               <div key={i} onPointerDown={(e) => arrastrar(e, { tipo: "firma", i }, f.x, f.y)} className={marco(sel?.tipo === "firma" && sel.i === i)}
                 style={{ left: f.x * escala, top: f.y * escala, width: f.ancho * escala }}>
-                {f.src ? <img src={f.src} alt="Firma" draggable={false} className="w-full" /> : <div className="h-10 border border-dashed border-zinc-400 text-[10px] text-zinc-500 grid place-items-center">Firma {i + 1}</div>}
+                {f.src ? <img src={f.src} alt="Firma" draggable={false} className="w-full" /> : <div className="h-10 border border-dashed border-zinc-400 text-xs text-zinc-500 grid place-items-center">Firma {i + 1}</div>}
                 {(f.nombre || f.cargo) && (
                   <div className="border-t text-center" style={{ borderColor: p.fondo.colorSecundario, color: p.fondo.colorSecundario, fontFamily: "Helvetica, Arial", fontSize: 9 * PT_MM * escala, lineHeight: 1.3 }}>
                     <b style={{ fontSize: 10 * PT_MM * escala }}>{f.nombre}</b><br />{f.cargo}
@@ -209,7 +220,7 @@ export default function PlantillaEditor({ socket }: { socket: Socket }) {
             {p.qr.visible && (
               <div onPointerDown={(e) => arrastrar(e, { tipo: "qr" }, p.qr.x, p.qr.y)} className={`${marco(sel?.tipo === "qr")} grid place-items-center bg-white`}
                 style={{ left: p.qr.x * escala, top: p.qr.y * escala, width: p.qr.tam * escala, height: p.qr.tam * escala, border: `2px solid ${p.qr.color}` }}>
-                <span className="text-[10px] font-black" style={{ color: p.qr.color }}>QR</span>
+                <span className="text-xs font-black" style={{ color: p.qr.color }}>QR</span>
               </div>
             )}
           </div>
@@ -239,7 +250,7 @@ export default function PlantillaEditor({ socket }: { socket: Socket }) {
               <Etiqueta t="Texto"><textarea className={inputCls} rows={sel.clave === "cuerpo" ? 5 : 2} value={textoSel.texto} onChange={(e) => setTexto("texto", e.target.value)} /></Etiqueta>
               <div className="flex flex-wrap gap-1">
                 {VARIABLES.map((v) => (
-                  <button key={v} onClick={() => setTexto("texto", `${textoSel.texto}${v}`)} className="px-1.5 py-0.5 rounded bg-zinc-800 text-[10px] font-mono text-zinc-300 hover:bg-zinc-700" title="Agregar al texto">{v}</button>
+                  <button key={v} onClick={() => setTexto("texto", `${textoSel.texto}${v}`)} className="px-1.5 py-0.5 rounded bg-zinc-800 text-xs font-mono text-zinc-300 hover:bg-zinc-700" title="Agregar al texto">{v}</button>
                 ))}
               </div>
               <div className="grid grid-cols-2 gap-2">

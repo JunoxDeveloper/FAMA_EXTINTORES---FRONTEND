@@ -69,7 +69,7 @@ export default function MenuMas({ acciones, tema = "oscuro", etiqueta = "Más ac
       </button>
       {abierto && createPortal(
         <div ref={menuRef} role="menu" onClick={(e) => e.stopPropagation()} style={{ position: "fixed", top: pos?.top ?? -9999, left: pos?.left ?? -9999 }}
-          className={`z-[70] min-w-52 max-w-[calc(100vw-16px)] rounded-xl border p-1.5 shadow-xl ${oscuro ? "bg-zinc-900 border-zinc-700" : "bg-white border-zinc-200"}`}>
+          className={`z-70 min-w-52 max-w-[calc(100vw-16px)] rounded-xl border p-1.5 shadow-xl ${oscuro ? "bg-zinc-900 border-zinc-700" : "bg-white border-zinc-200"}`}>
           {normales.map(item)}
           {peligro.length > 0 && normales.length > 0 && <div className={`my-1 h-px ${oscuro ? "bg-zinc-800" : "bg-zinc-100"}`} />}
           {peligro.map(item)}

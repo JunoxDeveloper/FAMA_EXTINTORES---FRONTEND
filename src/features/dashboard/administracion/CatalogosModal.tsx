@@ -3,6 +3,7 @@ import toast from "react-hot-toast";
 import { BookOpen, Check, Plus, Trash2, X } from "lucide-react";
 import { confirmar } from "../../../components/ui/Notificaciones";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import ScrollableRow from "../../../components/ui/ScrollableRow";
 
 export default function CatalogosModal({ isOpen, onClose, catalogs, socket, userRole, comoPagina = false }: any) {
@@ -22,6 +23,7 @@ export default function CatalogosModal({ isOpen, onClose, catalogs, socket, user
   }, [isOpen, catalogs, socket, userRole]);
 
   useTeclaEscape(isOpen && !comoPagina, onClose);
+  useBloqueoScroll(isOpen && !comoPagina);
 
   if (!isOpen) return null;
 
@@ -98,7 +100,7 @@ export default function CatalogosModal({ isOpen, onClose, catalogs, socket, user
   };
 
   return (
-    <div className={comoPagina ? "" : "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"}>
+    <div className={comoPagina ? "" : "fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"} role={comoPagina ? undefined : "dialog"} aria-modal={comoPagina ? undefined : true} aria-label={comoPagina ? undefined : "Gestión de catálogos"}>
       <div className={comoPagina ? "bg-zinc-900/40 border border-zinc-800/60 rounded-2xl w-full flex flex-col" : "bg-zinc-950 border border-zinc-800 rounded-2xl w-full max-w-3xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden"}>
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-900/50 shrink-0">
           <div className="flex items-center gap-4">

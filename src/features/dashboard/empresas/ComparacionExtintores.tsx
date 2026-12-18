@@ -77,8 +77,8 @@ function Resumen({ e, resaltar }: { e: any; resaltar?: string[] }) {
       <p className="font-black text-zinc-100">{e.nSerie || "—"} <span className="font-medium text-zinc-500">· {e.nInterno || "s/interno"}</span></p>
       <p className="text-zinc-400"><span className={r("Marca")}>{e.marca || "—"}</span> · <span className={r("Agente")}>{e.agenteExtintor || "—"}</span> · <span className={r("Peso")}>{peso(e) || "—"}</span> · <span className={r("Fabricación")}>Fab. {e.fechaFabricacion || "—"}</span></p>
       <div className="flex flex-wrap items-center gap-1.5 mt-1">
-        <span className={`px-1.5 py-0.5 rounded-md text-[10px] font-bold border ${estadoColor[e.estadoExtintor] || "bg-zinc-800 text-zinc-400 border-zinc-700"}`}>{e.estadoExtintor || "—"}</span>
-        {e.sedeNombre && <span className="inline-flex items-center gap-1 text-[10px] font-bold text-zinc-400"><MapPin className="w-3 h-3" />{e.sedeNombre}</span>}
+        <span className={`px-1.5 py-0.5 rounded-md text-xs font-bold border ${estadoColor[e.estadoExtintor] || "bg-zinc-800 text-zinc-400 border-zinc-700"}`}>{e.estadoExtintor || "—"}</span>
+        {e.sedeNombre && <span className="inline-flex items-center gap-1 text-xs font-bold text-zinc-400"><MapPin className="w-3 h-3" />{e.sedeNombre}</span>}
       </div>
       {e.observaciones && <p className="mt-1 flex items-start gap-1 text-[11px] text-sky-300/90 italic"><MessageSquareText className="w-3 h-3 mt-0.5 shrink-0 not-italic" />{e.observaciones}</p>}
     </div>
@@ -115,13 +115,13 @@ export default function ComparacionExtintores({ origen, coincidencias, requiereS
               <div className="min-w-0">
                 {c ? (
                   <>
-                    <span className={`inline-flex items-center gap-1 mb-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold border ${BADGE[c.tipo].clase}`}>
+                    <span className={`inline-flex items-center gap-1 mb-1 px-1.5 py-0.5 rounded-md text-xs font-bold border ${BADGE[c.tipo].clase}`}>
                       {c.tipo === "igual" ? <Check className="w-3 h-3" strokeWidth={3} /> : <TriangleAlert className="w-3 h-3" />}{BADGE[c.tipo].texto} · {c.motivo}
                     </span>
                     <Resumen e={c.destino} resaltar={c.diferencias} />
                   </>
                 ) : (
-                  <p className="text-zinc-600 pt-1">Sin coincidencia en {requiereSede ? "la empresa destino" : "el destino"}</p>
+                  <p className="text-zinc-500 pt-1">Sin coincidencia en {requiereSede ? "la empresa destino" : "el destino"}</p>
                 )}
               </div>
               <div className="flex flex-col gap-1.5">
@@ -135,7 +135,7 @@ export default function ComparacionExtintores({ origen, coincidencias, requiereS
                     {sedes.map((s) => <option key={s.id} value={s.id}>Sede: {s.nombre}{s.id === ext.sedeSugeridaId ? " (según observación)" : ""}</option>)}
                   </select>
                 )}
-                {contraSugerencia && <p className="text-[10px] text-amber-400">La observación indica «{sugerida.nombre}»</p>}
+                {contraSugerencia && <p className="text-xs text-amber-400">La observación indica «{sugerida.nombre}»</p>}
                 {c && (
                   <button onClick={() => alternar(ext.uid)} className="self-start inline-flex items-center gap-1 text-[11px] font-bold text-zinc-400 hover:text-zinc-200">
                     <ChevronDown className={`w-3.5 h-3.5 transition-transform ${abierto ? "rotate-180" : ""}`} />{abierto ? "Ocultar comparación" : "Comparar todos los datos"}
@@ -147,7 +147,7 @@ export default function ComparacionExtintores({ origen, coincidencias, requiereS
               <div className="px-3 pb-3">
                 <table className="w-full text-xs border-collapse rounded-lg overflow-hidden">
                   <thead>
-                    <tr className="bg-zinc-950/60 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">
+                    <tr className="bg-zinc-950/60 text-left text-xs font-black uppercase tracking-wider text-zinc-500">
                       <th className="px-3 py-2 w-36">Dato</th><th className="px-3 py-2">Origen</th><th className="px-3 py-2">Destino</th>
                     </tr>
                   </thead>

@@ -41,7 +41,7 @@ const MotivoBadge = ({ label, vencido, tono }: { label: string; vencido: boolean
       ? "text-amber-400 bg-amber-950/30 border-amber-900/40"
       : "text-sky-400 bg-sky-950/30 border-sky-900/40";
   const punto = vencido ? "bg-red-500" : tono === "ambar" ? "bg-amber-400" : "bg-sky-400";
-  return <span className={`inline-flex items-center gap-1.5 text-[10px] font-black px-2 py-1 rounded-md border whitespace-nowrap ${colores}`}><span className={`w-1.5 h-1.5 rounded-full ${punto}`} />{label}</span>;
+  return <span className={`inline-flex items-center gap-1.5 text-xs font-black px-2 py-1 rounded-md border whitespace-nowrap ${colores}`}><span className={`w-1.5 h-1.5 rounded-full ${punto}`} />{label}</span>;
 };
 
 function AlertaRow({ a, onDescartar }: { a: any; onDescartar: (uid: string, motivo: string) => void }) {
@@ -63,7 +63,7 @@ function AlertaRow({ a, onDescartar }: { a: any; onDescartar: (uid: string, moti
         <td className="px-3 py-2.5 text-xs text-zinc-400 whitespace-nowrap">{a.agente || "—"}</td>
         <td className="px-3 py-2.5 text-xs text-zinc-400 whitespace-nowrap">{a.capacidad || "—"}</td>
         <td className="px-3 py-2.5 whitespace-nowrap">
-          <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${estadoColor[a.estado] || "bg-zinc-800 text-zinc-400 border-zinc-700"}`}>{a.estado || "—"}</span>
+          <span className={`px-2 py-0.5 rounded-md text-xs font-bold border ${estadoColor[a.estado] || "bg-zinc-800 text-zinc-400 border-zinc-700"}`}>{a.estado || "—"}</span>
         </td>
         <td className="px-3 py-2.5">
           <div className="flex flex-wrap gap-1.5">
@@ -103,13 +103,13 @@ function TablaAlertas({ alertas, onDescartar }: { alertas: any[]; onDescartar: (
       <table className="w-full border-collapse">
         <thead>
           <tr className="bg-zinc-900/60 border-b border-zinc-800/60">
-            <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Serie</th>
-            <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">N° Interno</th>
-            <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Marca</th>
-            <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Agente</th>
-            <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Peso</th>
-            <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Estado</th>
-            <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Motivo de la alerta</th>
+            <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Serie</th>
+            <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">N° Interno</th>
+            <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Marca</th>
+            <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Agente</th>
+            <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Peso</th>
+            <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Estado</th>
+            <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Motivo de la alerta</th>
             <th className="px-3 py-2"></th>
           </tr>
         </thead>
@@ -137,7 +137,7 @@ function AlertasPorArea({ alertas, onDescartar }: { alertas: any[]; onDescartar:
         <div key={k} className="flex flex-col gap-2">
           <p className="flex items-center gap-2 text-[11px] font-black uppercase tracking-wider">
             <span className={k === SIN_AREA ? "text-zinc-500" : "px-2 py-0.5 rounded-md bg-sky-950/40 border border-sky-900/50 text-sky-300"}>{k === SIN_AREA ? "Sin área" : `Área: ${k}`}</span>
-            <span className="text-zinc-600 font-bold normal-case tracking-normal">{grupos.get(k)!.length} extintor{grupos.get(k)!.length === 1 ? "" : "es"}</span>
+            <span className="text-zinc-500 font-bold normal-case tracking-normal">{grupos.get(k)!.length} extintor{grupos.get(k)!.length === 1 ? "" : "es"}</span>
           </p>
           <TablaAlertasPorMes alertas={grupos.get(k)!} onDescartar={onDescartar} />
         </div>
@@ -159,7 +159,7 @@ function TablaAlertasPorMes({ alertas, onDescartar }: { alertas: any[]; onDescar
     <div className="flex flex-col gap-3">
       {entradas.map(([mes, lista]) => (
         <div key={mes} className="flex flex-col gap-2">
-          <p className="flex items-center gap-1.5 text-xs font-black text-zinc-400 uppercase tracking-wide px-1"><CalendarDays className="w-3.5 h-3.5" />{mes} <span className="text-zinc-600 font-bold normal-case">({lista.length})</span></p>
+          <p className="flex items-center gap-1.5 text-xs font-black text-zinc-400 uppercase tracking-wide px-1"><CalendarDays className="w-3.5 h-3.5" />{mes} <span className="text-zinc-500 font-bold normal-case">({lista.length})</span></p>
           <TablaAlertas alertas={lista} onDescartar={onDescartar} />
         </div>
       ))}
@@ -227,12 +227,12 @@ function ExtintoresSilenciadosPanel({ extintores, onReactivar }: { extintores: a
         <table className="w-full border-collapse">
           <thead>
             <tr className="bg-zinc-900/60 border-b border-zinc-800/60">
-              <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Empresa</th>
-              <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Serie</th>
-              <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">N° Interno</th>
-              <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Marca</th>
-              <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Estado</th>
-              <th className="px-3 py-2 text-left text-[10px] font-black uppercase tracking-wider text-zinc-500">Motivo</th>
+              <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Empresa</th>
+              <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Serie</th>
+              <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">N° Interno</th>
+              <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Marca</th>
+              <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Estado</th>
+              <th className="px-3 py-2 text-left text-xs font-black uppercase tracking-wider text-zinc-500">Motivo</th>
               <th className="px-3 py-2"></th>
             </tr>
           </thead>
@@ -244,7 +244,7 @@ function ExtintoresSilenciadosPanel({ extintores, onReactivar }: { extintores: a
                 <td className="px-3 py-2.5 text-xs text-zinc-400 whitespace-nowrap">{e.nInterno || "—"}</td>
                 <td className="px-3 py-2.5 text-xs text-zinc-400 whitespace-nowrap max-w-32 truncate">{e.marca || "—"}</td>
                 <td className="px-3 py-2.5 whitespace-nowrap">
-                  <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${estadoColor[e.estado] || "bg-zinc-800 text-zinc-400 border-zinc-700"}`}>{e.estado || "—"}</span>
+                  <span className={`px-2 py-0.5 rounded-md text-xs font-bold border ${estadoColor[e.estado] || "bg-zinc-800 text-zinc-400 border-zinc-700"}`}>{e.estado || "—"}</span>
                 </td>
                 <td className="px-3 py-2.5 text-xs text-zinc-500">{e.motivo || "—"}</td>
                 <td className="px-3 py-2.5 text-right whitespace-nowrap">
@@ -317,7 +317,7 @@ function EmpresaAlertas({ empresa, abierto, onToggle, expanded, toggle, seguimie
         <div className="col-span-2 lg:col-span-1 flex flex-wrap gap-1 pl-14 lg:pl-0">
           {porUrgencia.map(({ u, n }) => {
             const cfg = URGENCIAS.find((x) => x.clave === u)!;
-            return <span key={u} className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-950/60 border border-zinc-800 text-[10px] font-bold text-zinc-300 whitespace-nowrap"><span className={`w-1.5 h-1.5 rounded-full ${cfg.punto}`} />{n} {cfg.titulo.toLowerCase()}</span>;
+            return <span key={u} className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-zinc-950/60 border border-zinc-800 text-xs font-bold text-zinc-300 whitespace-nowrap"><span className={`w-1.5 h-1.5 rounded-full ${cfg.punto}`} />{n} {cfg.titulo.toLowerCase()}</span>;
           })}
         </div>
         <div className="hidden lg:block text-xs text-zinc-400 whitespace-nowrap">{proxima?.revision?.vence || proxima?.ph?.vence || "—"}</div>
@@ -351,7 +351,7 @@ function EmpresaAlertas({ empresa, abierto, onToggle, expanded, toggle, seguimie
                     <span className="flex items-center gap-2">
                       <ChevronDown className={`w-4 h-4 text-zinc-500 transition-transform ${sedeAbierta ? "rotate-180" : ""}`} />
                       <span className="flex items-center gap-1.5 text-sm font-bold text-zinc-200">{sede.nombre ? <><MapPin className="w-3.5 h-3.5 text-zinc-500" />{sede.nombre}</> : "Sin sede asignada"}</span>
-                      <span className="text-[10px] font-bold text-zinc-500 bg-zinc-950/40 px-1.5 py-0.5 rounded-md">{sede.alertas.length}</span>
+                      <span className="text-xs font-bold text-zinc-500 bg-zinc-950/40 px-1.5 py-0.5 rounded-md">{sede.alertas.length}</span>
                     </span>
                     {empresa.celular && (
                       <a href={whatsapp(sede.alertas)} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()} className="text-xs font-bold text-emerald-400 hover:text-emerald-300 px-3 py-1.5 rounded-lg bg-emerald-950/30 hover:bg-emerald-900/40 border border-emerald-900/40 inline-flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5" />Contactar</a>
@@ -458,7 +458,7 @@ export default function AlertasPage({ socket }: { socket: Socket | null }) {
           <p className="text-xs text-zinc-500 mt-1 flex items-center gap-1.5">
             Ordenadas por urgencia · el servicio vence 1 año después del último
             <span className="relative group inline-flex">
-              <Info className="w-3.5 h-3.5 text-zinc-600 cursor-help" />
+              <Info className="w-3.5 h-3.5 text-zinc-500 cursor-help" />
               <span className="pointer-events-none absolute right-0 sm:right-auto sm:left-0 top-5 z-20 w-72 hidden group-hover:block p-3 rounded-xl bg-zinc-950 border border-zinc-800 text-[11px] leading-relaxed text-zinc-400 shadow-xl">
                 El servicio/recarga aplica a cualquier trabajo o venta (Recarga, Mantenimiento, etc.) y se considera vencido 1 año después del último servicio, en el mismo mes.{MOSTRAR_ALERTAS_PH ? " La Prueba Hidrostática vence cada 5 años según el dato registrado en el extintor." : ""} Al descartar una alerta, deja de mostrarse hasta que se registre un nuevo servicio sobre ese extintor. El seguimiento vuelve a «Pendiente» cuando se registra un nuevo servicio de la empresa.
               </span>
@@ -481,7 +481,7 @@ export default function AlertasPage({ socket }: { socket: Socket | null }) {
           const activo = urgenciaSel === u.clave;
           return (
             <button key={u.clave} onClick={() => setUrgenciaSel(activo ? "" : u.clave)} aria-pressed={activo} disabled={!c.extintores && !activo} className={`px-4 py-3 rounded-2xl border text-left transition-all disabled:opacity-40 disabled:cursor-default ${activo ? u.activo : u.tile}`}>
-              <p className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-zinc-400"><span className={`w-2 h-2 rounded-full ${u.punto}`} />{u.titulo}</p>
+              <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-zinc-400"><span className={`w-2 h-2 rounded-full ${u.punto}`} />{u.titulo}</p>
               <p className={`text-2xl font-black tabular-nums ${u.numero}`}>{c.extintores}<span className="text-xs font-bold text-zinc-500"> ext.</span></p>
               <p className="text-[11px] text-zinc-500">{c.empresas} empresa{c.empresas === 1 ? "" : "s"}</p>
             </button>
@@ -521,8 +521,8 @@ export default function AlertasPage({ socket }: { socket: Socket | null }) {
           <div className="w-6 h-6 border-2 border-zinc-700 border-t-red-500 rounded-full animate-spin" />
         </div>
       ) : secciones.length === 0 ? (
-        <div className="text-center py-20 text-zinc-600 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
-          <div className="flex justify-center mb-3">{hayFiltros ? <Search className="w-12 h-12 text-zinc-700" strokeWidth={1.5} /> : <CircleCheck className="w-12 h-12 text-emerald-700" strokeWidth={1.5} />}</div>
+        <div className="text-center py-20 text-zinc-500 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
+          <div className="flex justify-center mb-3">{hayFiltros ? <Search className="w-12 h-12 text-zinc-600" strokeWidth={1.5} /> : <CircleCheck className="w-12 h-12 text-emerald-700" strokeWidth={1.5} />}</div>
           <p className="text-sm font-medium">{hayFiltros ? "Ninguna empresa coincide con los filtros aplicados" : rango === "tres_meses" ? "No hay vencimientos en los próximos 3 meses" : "No hay vencimientos pendientes"}</p>
           {hayFiltros && <button onClick={limpiar} className="mt-3 text-xs font-bold text-red-400 hover:text-red-300 underline decoration-dotted underline-offset-4">Limpiar filtros</button>}
           {!hayFiltros && rango === "tres_meses" && <button onClick={() => setRango("todo")} className="mt-3 text-xs font-bold text-zinc-400 hover:text-zinc-200 underline decoration-dotted underline-offset-4">Ver todo el año</button>}
@@ -537,13 +537,13 @@ export default function AlertasPage({ socket }: { socket: Socket | null }) {
                   <span className={`w-2.5 h-2.5 rounded-full ${s.punto}`} />
                   <span className="text-sm font-black text-zinc-200">{s.titulo}</span>
                   <span className="px-2 py-0.5 rounded-md bg-zinc-800 text-[11px] font-black text-zinc-400 tabular-nums">{s.empresas.length}</span>
-                  <span className="hidden sm:inline text-[11px] text-zinc-600">{s.detalle}</span>
+                  <span className="hidden sm:inline text-[11px] text-zinc-500">{s.detalle}</span>
                   <span className="flex-1 h-px bg-zinc-800/70" />
                   <ChevronDown className={`w-4 h-4 text-zinc-500 transition-transform ${cerrada ? "-rotate-90" : ""}`} />
                 </button>
                 {!cerrada && (
                   <div className="rounded-2xl border border-zinc-800/60 bg-zinc-900/30 overflow-hidden">
-                    <div className="hidden lg:grid grid-cols-[minmax(0,2.2fr)_minmax(0,1.6fr)_minmax(0,0.9fr)_minmax(0,1fr)_auto] gap-x-4 px-4 py-2 bg-zinc-900/60 border-b border-zinc-800/60 text-[10px] font-black uppercase tracking-wider text-zinc-500">
+                    <div className="hidden lg:grid grid-cols-[minmax(0,2.2fr)_minmax(0,1.6fr)_minmax(0,0.9fr)_minmax(0,1fr)_auto] gap-x-4 px-4 py-2 bg-zinc-900/60 border-b border-zinc-800/60 text-xs font-black uppercase tracking-wider text-zinc-500">
                       <span className="pl-14">Empresa</span><span>Extintores</span><span>Vence</span><span>Seguimiento</span><span className="w-9" />
                     </div>
                     {s.empresas.map((empresa: any) => (

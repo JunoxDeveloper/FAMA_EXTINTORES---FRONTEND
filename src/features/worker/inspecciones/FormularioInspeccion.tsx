@@ -6,6 +6,7 @@ import type { CampanaInspeccion, EstadoItemInspeccion, ExtintorInspeccion, Halla
 import { Card, inputCls } from "../components/FormularioUI";
 import { compressImage } from "../../../utils/archivos";
 import { confirmar } from "../../../components/ui/Notificaciones";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import UbicacionFormulario from "../ubicacion/UbicacionFormulario";
 import { rastreoUbicacion } from "../ubicacion/rastreoUbicacion";
 import { CAMPOS_COMPLETABLES, esCO2, FOTOS_INSPECCION, HALLAZGOS_FRECUENTES, idRegistro, ITEMS_INSPECCION, nombreExtintor, OPCIONES_ITEM, vacio, type ClaveItem } from "./constantesInspeccion";
@@ -26,6 +27,7 @@ const proximoAnio = () => {
 };
 
 export default function FormularioInspeccion({ socket, campana, extintor, registro, areas, onClose, onGuardado }: Props) {
+  useBloqueoScroll(true);
   const previo = registro?.estado === "inspeccionado" ? registro : undefined;
   const [items, setItems] = useState<Record<ClaveItem, EstadoItemInspeccion>>(() => ({
     manometro: (previo?.manometro as EstadoItemInspeccion) || (esCO2(extintor.agenteExtintor) ? "NO APLICA" : "CONFORME"),
@@ -118,7 +120,7 @@ export default function FormularioInspeccion({ socket, campana, extintor, regist
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-zinc-50 flex flex-col">
+    <div className="fixed inset-0 z-50 bg-zinc-50 flex flex-col" role="dialog" aria-modal="true" aria-label="Formulario de inspección">
       <div className="flex items-center gap-3 px-4 h-14 bg-linear-to-r from-red-800 to-red-700 text-white shrink-0">
         <ClipboardCheck className="w-5 h-5 shrink-0" />
         <div className="flex-1 min-w-0">
@@ -139,7 +141,7 @@ export default function FormularioInspeccion({ socket, campana, extintor, regist
               ["Fabricación", extintor.fechaFabricacion], ["Vence PH", extintor.vencimPH], ["Ubicación", extintor.area],
             ].map(([k, v]) => (
               <div key={k} className="flex flex-col">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-400">{k}</span>
+                <span className="text-xs font-bold uppercase tracking-wider text-zinc-400">{k}</span>
                 <span className={`font-bold ${vacio(v) ? "text-amber-600" : "text-zinc-800"}`}>{vacio(v) ? "Falta" : v}</span>
               </div>
             ))}
@@ -203,8 +205,8 @@ export default function FormularioInspeccion({ socket, campana, extintor, regist
             {FOTOS_INSPECCION.map((f) => (
               <button key={f.tipo} onClick={() => pedirFoto(f.tipo)} className={`relative aspect-3/4 rounded-xl border-2 overflow-hidden flex flex-col items-center justify-center gap-1 p-1 text-center ${tieneFoto(f.tipo) ? "border-emerald-500" : "border-dashed border-zinc-300 bg-zinc-50"}`}>
                 {fotos[f.tipo] ? <img src={fotos[f.tipo]} alt={f.etiqueta} className="absolute inset-0 w-full h-full object-cover" /> : procesando === f.tipo ? <LoaderCircle className="w-6 h-6 text-zinc-400 animate-spin" /> : <Camera className="w-6 h-6 text-zinc-400" />}
-                {!fotos[f.tipo] && <span className="text-[10px] font-black text-zinc-600 leading-tight">{f.etiqueta}</span>}
-                {!fotos[f.tipo] && fotosPrevias.has(f.tipo) && <span className="text-[9px] font-bold text-emerald-700">Ya guardada</span>}
+                {!fotos[f.tipo] && <span className="text-xs font-black text-zinc-600 leading-tight">{f.etiqueta}</span>}
+                {!fotos[f.tipo] && fotosPrevias.has(f.tipo) && <span className="text-xs font-bold text-emerald-700">Ya guardada</span>}
                 {tieneFoto(f.tipo) && <span className="absolute top-1 right-1 w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center"><Check className="w-3 h-3" /></span>}
               </button>
             ))}

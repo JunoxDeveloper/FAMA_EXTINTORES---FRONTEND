@@ -1,0 +1,21 @@
+{
+  "name": "FAMA Extintores — Control de inventario y servicio",
+  "short_name": "FAMA Extintores",
+  "description": "Sistema de control de inventario y servicio de extintores de FAMA Extintores (panel y app de técnicos).",
+  "lang": "es",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#09090b",
+  "theme_color": "#991b1b",
+  "icons": [
+    {
+      "src": "/fama.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

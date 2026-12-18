@@ -3,8 +3,8 @@ import type { Socket } from "socket.io-client";
 import toast from "react-hot-toast";
 import { confirmar } from "../../../components/ui/Notificaciones";
 
-/** Igual que en el servidor: mínimo 4 caracteres, sin reglas de combinación. */
-export const CLAVE_MINIMA = 4;
+/** Igual que en el servidor: mínimo 8 caracteres, sin reglas de combinación. */
+export const CLAVE_MINIMA = 8;
 
 export function useUsuarios(socket: Socket | null, role: string) {
   const [usersModal, setUsersModal] = useState(false);

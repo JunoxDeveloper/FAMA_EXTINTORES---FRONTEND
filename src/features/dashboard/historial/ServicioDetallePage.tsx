@@ -142,7 +142,7 @@ export default function ServicioDetallePage() {
   if (!servicio) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-20 text-zinc-500 bg-zinc-900/20 rounded-3xl border border-dashed border-zinc-800">
-        <SearchX className="w-14 h-14 text-zinc-700" strokeWidth={1.5} />
+        <SearchX className="w-14 h-14 text-zinc-600" strokeWidth={1.5} />
         <p className="text-base font-medium">Este registro no existe o fue eliminado.</p>
         <Link to={`../../${mes}`} relative="path" className="text-sm font-bold text-red-400 hover:text-red-300 underline decoration-dotted underline-offset-4">
           Volver al mes

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { Socket } from "socket.io-client";
 import { FlaskConical, History, Image as ImageIcon, MapPin, MapPinOff, Search, TriangleAlert, X } from "lucide-react";
 import type { ExtintorUbicado, LecturaHistorial, ResumenUbicaciones } from "../../../types";
@@ -27,6 +28,7 @@ export default function UbicacionesPage({ socket }: { socket: Socket | null }) {
   const [historial, setHistorial] = useState<LecturaHistorial[]>([]);
   const [foto, setFoto] = useState<string | null>(null);
   useTeclaEscape(!!foto, () => setFoto(null));
+  useBloqueoScroll(!!foto);
   const [filtro, setFiltro] = useState("");
   const [verSinUbicar, setVerSinUbicar] = useState(false);
 
@@ -103,7 +105,7 @@ export default function UbicacionesPage({ socket }: { socket: Socket | null }) {
         <div>
           <h2 className="text-xl font-black text-white flex items-center gap-2">
             <MapPin className="w-5 h-5 text-red-500" />Ubicación de extintores
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-black uppercase tracking-wider"><FlaskConical className="w-3 h-3" />Experimental</span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-xs font-black uppercase tracking-wider"><FlaskConical className="w-3 h-3" />Experimental</span>
           </h2>
           <p className="text-sm text-zinc-500 mt-1">Última posición guardada por los técnicos al escanear o registrar cada extintor.</p>
         </div>
@@ -136,7 +138,7 @@ export default function UbicacionesPage({ socket }: { socket: Socket | null }) {
         <div className="flex flex-col gap-4 min-w-0">
           {!cargandoResumen && resumen.length === 0 ? (
             <div className="h-[55vh] min-h-80 rounded-2xl border border-dashed border-zinc-800 bg-zinc-900/20 flex flex-col items-center justify-center gap-3 text-center px-6">
-              <MapPin className="w-12 h-12 text-zinc-600" strokeWidth={1.5} />
+              <MapPin className="w-12 h-12 text-zinc-500" strokeWidth={1.5} />
               <p className="text-base font-bold text-zinc-200">Aún no hay extintores ubicados</p>
               <p className="text-sm text-zinc-400 max-w-md">La ubicación se guarda sola cuando un técnico escanea el QR de un extintor o lo registra desde la app móvil con el GPS activado. Luego aparecerán aquí, en el mapa.</p>
             </div>
@@ -177,7 +179,7 @@ export default function UbicacionesPage({ socket }: { socket: Socket | null }) {
                 <div className="flex flex-col gap-1.5 pt-2 border-t border-zinc-800">
                   <p className="flex items-center gap-1.5 text-[11px] font-black text-zinc-500 uppercase tracking-wider"><History className="w-3.5 h-3.5" />Historial de ubicaciones</p>
                   {historial.map((h) => (
-                    <div key={h.id} className={`flex items-center gap-3 text-xs ${h.descartada ? "text-zinc-600" : "text-zinc-400"}`}>
+                    <div key={h.id} className={`flex items-center gap-3 text-xs ${h.descartada ? "text-zinc-500" : "text-zinc-400"}`}>
                       <span className="w-44 shrink-0 whitespace-nowrap">{fecha(h.capturadaEn)}</span>
                       <span className="w-14 shrink-0">{formatearPrecision(h.precision)}</span>
                       <span className="flex-1 truncate">{h.usuarioNombre}{h.referencia ? ` · ${h.referencia}` : ""}{h.descartada ? " · descartada" : ""}</span>
@@ -224,7 +226,7 @@ export default function UbicacionesPage({ socket }: { socket: Socket | null }) {
       </div>
 
       {foto && (
-        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-6" onClick={() => setFoto(null)}>
+        <div className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-6" onClick={() => setFoto(null)} role="dialog" aria-modal="true" aria-label="Foto del lugar">
           <img src={foto} alt="Lugar del extintor" className="max-w-full max-h-full rounded-xl" />
         </div>
       )}

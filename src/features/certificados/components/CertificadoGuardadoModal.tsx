@@ -5,6 +5,7 @@ import toast from "react-hot-toast";
 import { Copy, Download, FileText, Globe, LoaderCircle, Printer, X } from "lucide-react";
 import { consultarCertificadoWeb, enlaceWeb, publicarCertificadoWeb } from "../utils/web";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import CertificadoTemplate from "./CertificadoTemplate";
 import CertificadoPreview from "./CertificadoPreview";
 import { construirEtiquetaHoja } from "../utils/hojas";
@@ -26,6 +27,7 @@ export default function CertificadoGuardadoModal({ isOpen, onClose, hojasGuardad
   const [codigoWeb, setCodigoWeb] = useState<string | null>(null);
   const [publicando, setPublicando] = useState(false);
   useTeclaEscape(isOpen, onClose);
+  useBloqueoScroll(isOpen);
 
   useEffect(() => {
     setCodigoWeb(null);
@@ -74,7 +76,7 @@ export default function CertificadoGuardadoModal({ isOpen, onClose, hojasGuardad
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 print:hidden">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 print:hidden" role="dialog" aria-modal="true" aria-label="Certificado guardado">
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-4xl h-[88vh] flex flex-col shadow-2xl">
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <h3 className="text-lg font-bold text-white flex items-center gap-2.5"><FileText className="w-5 h-5 text-red-500" />Certificado Guardado{hojas.length > 1 ? ` · ${hojas.length} hojas` : ""}</h3>

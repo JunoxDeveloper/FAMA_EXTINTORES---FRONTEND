@@ -5,6 +5,8 @@ import type { ExtintorFormData } from "../../../types";
 import { COMP_KEYS, COMP_LABELS, ESTADOS, MESES, PESOS_GAL, PESOS_KG, PESOS_LB, PESOS_LT } from "../../../constants";
 import { useDictadoVoz, type ModoDictado } from "./useDictadoVoz";
 import GuiaDictado from "./GuiaDictado";
+import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import { GUIA_SECCION, normalizarVoz, type DeteccionVoz, type EstadoServicioVoz, type ResultadoVoz, type SeccionVoz } from "./seccionesVoz";
 
 interface Catalogos { marcas: string[]; agentes: string[]; recargas: string[]; serviciosExtra: string[]; motivosBaja: string[] }
@@ -53,6 +55,8 @@ export default function DictadoVozModal({ open, seccion, form, catalogos, socket
     const [error, setError] = useState("");
     const [verGuia, setVerGuia] = useState(true);
     const modo = useRef<ModoDictado>("audio");
+    useTeclaEscape(open && fase !== "grabando", onClose);
+    useBloqueoScroll(open);
 
     useEffect(() => {
         if (!open) {

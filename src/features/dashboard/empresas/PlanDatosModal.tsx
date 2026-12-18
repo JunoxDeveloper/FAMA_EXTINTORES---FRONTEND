@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { ArrowRightLeft, Building, CircleCheck, Clock, FileJson, GitMerge, LoaderCircle, RefreshCw, TriangleAlert, Upload, X, type LucideIcon } from "lucide-react";
 import { confirmar } from "../../../components/ui/Notificaciones";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { AccionExtintor } from "./FusionEmpresasModal";
 
 export type DatosUnificar = { origen: string; destino: string; sedeDestinoId: string | null; acciones: Record<string, { accion: AccionExtintor; destinoUid?: string }> };
@@ -53,6 +54,7 @@ export default function PlanDatosModal({ isOpen, visible, onClose, socket, onUni
   const input = useRef<HTMLInputElement>(null);
 
   useTeclaEscape(isOpen && visible && aplicando === null, onClose);
+useBloqueoScroll(isOpen && visible && aplicando === null);
 
   const validar = async (p: any = plan) => {
     if (!socket || !p) return;
@@ -124,7 +126,7 @@ export default function PlanDatosModal({ isOpen, visible, onClose, socket, onUni
   const hechos = pasos.filter((p) => p.estado === "hecho").length;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Plan de datos">
       <div className="w-full max-w-3xl max-h-[90vh] flex flex-col bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl">
         <div className="flex items-start justify-between gap-4 p-5 border-b border-zinc-800">
           <div>
@@ -160,11 +162,11 @@ export default function PlanDatosModal({ isOpen, visible, onClose, socket, onUni
               const IconoEstado = e.icono;
               return (
                 <li key={p.indice} className={`flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-xl border ${p.estado === "hecho" ? "border-zinc-800/50 bg-zinc-900/20 opacity-70" : "border-zinc-800 bg-zinc-900/50"}`}>
-                  <span className="text-xs font-black text-zinc-600 w-5 shrink-0">{p.indice + 1}</span>
+                  <span className="text-xs font-black text-zinc-500 w-5 shrink-0">{p.indice + 1}</span>
                   <div className="flex-1 min-w-0">
                     <p className="flex flex-wrap items-center gap-2 text-sm font-black text-zinc-100">
                       <Icono className="w-4 h-4 text-zinc-400" />{a.titulo}
-                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-bold ${e.clase}`}><IconoEstado className="w-3 h-3" />{e.texto}</span>
+                      <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-xs font-bold ${e.clase}`}><IconoEstado className="w-3 h-3" />{e.texto}</span>
                     </p>
                     <p className="text-xs text-zinc-400 mt-1">{p.resumen}</p>
                     {p.nota && <p className="text-[11px] text-zinc-500 mt-1 italic">{p.nota}</p>}

@@ -4,6 +4,7 @@ import type { EmpresaData } from "../../../types";
 import { validarRucPorTipo, detectarTipoClientePorRuc } from "../../../utils/empresas";
 import { ModalField, modalInput } from "../../../components/ui/ModalCampos";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import { buscarEmpresasParecidas } from "../../../utils/duplicados";
 import AvisoEmpresasParecidas from "../../../components/ui/AvisoEmpresasParecidas";
 
@@ -20,6 +21,7 @@ type Props = {
 
 export default function EmpresaModal({ title, icon: Icono, form, setForm, onClose, onSave, saving, empresasExistentes = [] }: Props) {
     useTeclaEscape(!saving, onClose);
+useBloqueoScroll(true);
     const setF = (k: keyof EmpresaData, v: string) => setForm((p) => p ? { ...p, [k]: v } : p);
     const tipoCliente = form.tipoCliente || "";
     const esPersona = tipoCliente === "persona";
@@ -39,7 +41,7 @@ export default function EmpresaModal({ title, icon: Icono, form, setForm, onClos
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label={title}>
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-lg max-h-[90vh] flex flex-col shadow-2xl">
                 
                 {/* Header fijo */}
@@ -80,7 +82,7 @@ export default function EmpresaModal({ title, icon: Icono, form, setForm, onClos
                                 onChange={(e) => setRuc(e.target.value)}
                                 placeholder={esPersona ? "8 dígitos" : "20xxxxxxxxx"} inputMode="numeric" maxLength={maxLen}
                             />
-                            <span className={`absolute right-3 top-1/2 -translate-y-1/2 text-[10px] ${form.ruc.length === maxLen ? "text-emerald-500 font-bold" : "text-zinc-500"}`}>
+                            <span className={`absolute right-3 top-1/2 -translate-y-1/2 text-xs ${form.ruc.length === maxLen ? "text-emerald-500 font-bold" : "text-zinc-500"}`}>
                                 <span className="inline-flex items-center gap-0.5">{form.ruc.length}/{maxLen}{form.ruc.length === maxLen && <Check className="w-3 h-3" strokeWidth={3} />}</span>
                             </span>
                         </div>

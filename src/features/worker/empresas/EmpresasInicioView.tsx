@@ -43,7 +43,7 @@ export default function EmpresasInicioView({ empresas, connected, cargadas = tru
   const porId = new Map(encontradas.map((x) => [x.e.id, x.m!]));
   const filtradas = ordenarEmpresas(filtrarPorClasificacion(encontradas.map((x) => x.e), fTipo), orden);
 
-  const limite = new Date(Date.now() - DIAS_RECIENTE * 864e5).toISOString().slice(0, 10);
+  const [limite] = useState(() => new Date(Date.now() - DIAS_RECIENTE * 864e5).toISOString().slice(0, 10));
   const ultimo = (e: EmpresaItem) => directorio[e.id]?.ultimoServicio || "";
   const recientes = filtradas.filter((e) => ultimo(e) >= limite).sort((a, b) => ultimo(b).localeCompare(ultimo(a)));
   const idsRecientes = new Set(recientes.map((e) => e.id));

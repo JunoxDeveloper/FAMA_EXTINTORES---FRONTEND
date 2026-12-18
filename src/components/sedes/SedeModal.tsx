@@ -3,6 +3,7 @@ import CampoDistrito from "../ui/CampoDistrito";
 import type { Sede } from "../../types";
 import { ModalField, modalInput } from "../ui/ModalCampos";
 import { useTeclaEscape } from "../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../hooks/useBloqueoScroll";
 
 type Props = {
   isOpen: boolean;
@@ -15,11 +16,12 @@ type Props = {
 
 export default function SedeModal({ isOpen, form, setForm, onClose, onSave, saving }: Props) {
   useTeclaEscape(isOpen && !saving, onClose);
+  useBloqueoScroll(isOpen);
   if (!isOpen || !form) return null;
   const setF = (k: keyof Sede, v: string) => setForm((p) => p ? { ...p, [k]: v } : p);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label={form.id ? "Editar sede" : "Nueva sede"}>
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md shadow-2xl">
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between">
           <h3 className="text-lg font-bold text-white flex items-center gap-2">

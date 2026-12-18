@@ -17,12 +17,12 @@ export function cambio(a: number | null | undefined, b: number | null | undefine
 }
 export function Delta({ a, b, invertido = false, grande = false }: { a: number | null | undefined; b: number | null | undefined; invertido?: boolean; grande?: boolean }) {
   const d = cambio(a, b);
-  if (d === null) return <span className={`${grande ? "text-[11px]" : "text-[10px]"} font-bold text-zinc-600`}>sin comparación</span>;
+  if (d === null) return <span className={`${grande ? "text-[11px]" : "text-xs"} font-bold text-zinc-500`}>sin comparación</span>;
   const igual = Math.abs(d) < 0.5;
   const bueno = invertido ? d < 0 : d > 0;
   const cls = igual ? "bg-zinc-800 text-zinc-400" : bueno ? "bg-emerald-950/60 text-emerald-300" : "bg-red-950/60 text-red-300";
   return (
-    <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 ${grande ? "text-[11px]" : "text-[10px]"} font-black tabular-nums ${cls}`}>
+    <span className={`inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 ${grande ? "text-[11px]" : "text-xs"} font-black tabular-nums ${cls}`}>
       {!igual && (d > 0 ? <ArrowUp className="w-3 h-3" /> : <ArrowDown className="w-3 h-3" />)}
       {igual ? "igual" : `${Math.abs(d) >= 1000 ? "+999" : Math.abs(d).toFixed(0)} %`}
     </span>
@@ -32,7 +32,7 @@ export function Delta({ a, b, invertido = false, grande = false }: { a: number |
 export function Ayuda({ texto }: { texto: string }) {
   return (
     <span className="relative group/ayuda inline-flex">
-      <CircleHelp className="w-3.5 h-3.5 text-zinc-600 group-hover/ayuda:text-zinc-300 cursor-help" aria-label={texto} />
+      <CircleHelp className="w-3.5 h-3.5 text-zinc-500 group-hover/ayuda:text-zinc-300 cursor-help" aria-label={texto} />
       <span role="tooltip" className="pointer-events-none absolute left-1/2 top-full z-30 mt-2 w-60 -translate-x-1/2 rounded-xl border border-zinc-700 bg-zinc-900 p-3 text-[11px] font-medium normal-case tracking-normal leading-relaxed text-zinc-300 opacity-0 shadow-xl transition-opacity group-hover/ayuda:opacity-100">
         {texto}
       </span>
@@ -190,7 +190,7 @@ export function Grafico({ serie, dias, metricas = METRICAS_SERIE }: { serie: Ser
           </div>
           <div className="relative">
             <div className="absolute inset-x-0 top-0 border-t border-dashed border-zinc-800" />
-            <span className="absolute -top-2 right-0 bg-zinc-950 pl-1 text-[10px] text-zinc-600 tabular-nums">{f(max)}</span>
+            <span className="absolute -top-2 right-0 bg-zinc-950 pl-1 text-xs text-zinc-500 tabular-nums">{f(max)}</span>
             <div className="flex items-end gap-[3px] h-40 pt-2" onMouseLeave={() => setSel(null)}>
               {datos.map((d, i) => (
                 <button key={d.k} type="button" onMouseEnter={() => setSel(i)} onFocus={() => setSel(i)} aria-label={`${etiquetaGrupo(d.k, g)}: ${f(d.v)}`}
@@ -198,7 +198,7 @@ export function Grafico({ serie, dias, metricas = METRICAS_SERIE }: { serie: Ser
               ))}
             </div>
             <div className="flex gap-[3px] mt-1.5">
-              {datos.map((d, i) => <span key={d.k} className="flex-1 text-center text-[10px] text-zinc-600 whitespace-nowrap overflow-visible">{i % paso === 0 ? etiquetaGrupo(d.k, g) : ""}</span>)}
+              {datos.map((d, i) => <span key={d.k} className="flex-1 text-center text-xs text-zinc-500 whitespace-nowrap overflow-visible">{i % paso === 0 ? etiquetaGrupo(d.k, g) : ""}</span>)}
             </div>
           </div>
         </>
@@ -223,7 +223,7 @@ export function Embudo({ e, prev }: { e: { nombre: string; descripcion?: string;
         </div>
         <div className="text-right shrink-0">
           <p className="text-xl font-black text-white tabular-nums">{ini ? pct(fin / ini, 1) : "—"}</p>
-          <p className="text-[10px] text-zinc-500">completan · antes {iniPrev ? pct((finPrev ?? 0) / iniPrev, 1) : "—"}</p>
+          <p className="text-xs text-zinc-500">completan · antes {iniPrev ? pct((finPrev ?? 0) / iniPrev, 1) : "—"}</p>
         </div>
       </div>
       {pasos.map((p, i) => (

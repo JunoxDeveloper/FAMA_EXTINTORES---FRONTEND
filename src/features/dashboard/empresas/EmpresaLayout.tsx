@@ -16,6 +16,7 @@ function EmpresaLayoutInner({ user }: { user: { role: string } }) {
   const { sedeSlug } = useParams<{ sedeSlug?: string }>();
   const scope = useEmpresaScope() as any;
   const { selectedEmpresa, loadingDetail, empresaForm, sedes, activeSede, empresaNoEncontrada } = scope;
+  const [verDatos, setVerDatos] = usePreferenciaLocal("fama_empresa_ver_datos", false);
 
   const {
     editingEmpresa, setEditingEmpresa, empresaForm: form, setEmpresaForm,
@@ -26,7 +27,7 @@ function EmpresaLayoutInner({ user }: { user: { role: string } }) {
   if (empresaNoEncontrada) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 py-28 text-zinc-500 bg-zinc-900/20 rounded-3xl border border-dashed border-zinc-800">
-        <SearchX className="w-14 h-14 text-zinc-700" strokeWidth={1.5} />
+        <SearchX className="w-14 h-14 text-zinc-600" strokeWidth={1.5} />
         <div className="text-center">
           <p className="text-base font-bold text-zinc-300">Esta empresa no existe o fue archivada</p>
           <p className="text-sm text-zinc-500 mt-1">Si fue archivada, puedes restaurarla desde Archivados.</p>
@@ -37,8 +38,6 @@ function EmpresaLayoutInner({ user }: { user: { role: string } }) {
       </div>
     );
   }
-
-  const [verDatos, setVerDatos] = usePreferenciaLocal("fama_empresa_ver_datos", false);
 
   if (loadingDetail || !selectedEmpresa) {
     return (
@@ -60,7 +59,7 @@ function EmpresaLayoutInner({ user }: { user: { role: string } }) {
         )}
         {activeSede && (
           <>
-            <ChevronRight className="w-3.5 h-3.5 text-zinc-700" />
+            <ChevronRight className="w-3.5 h-3.5 text-zinc-600" />
             <span className="flex items-center gap-1.5 text-red-400"><Building className="w-3.5 h-3.5" />{activeSede.nombre}</span>
           </>
         )}
@@ -127,7 +126,7 @@ function EmpresaLayoutInner({ user }: { user: { role: string } }) {
             </NavLink>
             <NavLink to="sedes" className={claseNav}>
               <Building className="w-4 h-4" />Sedes
-              <span className="px-1.5 py-0.5 rounded-full bg-zinc-950/60 text-[10px]">{sedes.sedes.length}</span>
+              <span className="px-1.5 py-0.5 rounded-full bg-zinc-950/60 text-xs">{sedes.sedes.length}</span>
             </NavLink>
           </>
         ) : (

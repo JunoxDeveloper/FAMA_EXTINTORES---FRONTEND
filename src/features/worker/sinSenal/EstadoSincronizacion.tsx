@@ -2,11 +2,13 @@ import { useState } from "react";
 import { CircleAlert, CloudOff, CloudUpload, LoaderCircle, RotateCcw, SignalLow, Trash2, Wifi, X } from "lucide-react";
 import type { ResumenSinSenal, SocketSinSenal } from "./SocketSinSenal";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import { confirmar } from "../../../components/ui/Notificaciones";
 
 export default function EstadoSincronizacion({ resumen, sinSenal }: { resumen: ResumenSinSenal; sinSenal: SocketSinSenal | null }) {
   const [abierto, setAbierto] = useState(false);
   useTeclaEscape(abierto, () => setAbierto(false));
+  useBloqueoScroll(abierto);
 
   const { conectado, sincronizando, pendientes, fallidas, senalDebil, progreso } = resumen;
   const porcentaje = progreso ? Math.round((progreso.enviadas / Math.max(1, progreso.total)) * 100) : null;
@@ -34,9 +36,9 @@ export default function EstadoSincronizacion({ resumen, sinSenal }: { resumen: R
         {conectado && !sincronizando && !senalDebil
           ? <span className="w-2 h-2 rounded-full shrink-0 bg-emerald-400 dot-pulse" />
           : <Icono className={`w-3.5 h-3.5 shrink-0 ${sincronizando ? "animate-spin" : ""}`} />}
-        <span className={`text-[10px] md:text-xs font-bold tracking-wide whitespace-nowrap ${conectado && !senalDebil && !sincronizando ? "max-[420px]:sr-only" : ""}`}>{etiqueta}</span>
+        <span className={`text-xs md:text-xs font-bold tracking-wide whitespace-nowrap ${conectado && !senalDebil && !sincronizando ? "max-[420px]:sr-only" : ""}`}>{etiqueta}</span>
         {fallidas.length > 0 && (
-          <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-white text-red-700 text-[10px] font-black flex items-center justify-center shadow">
+          <span className="absolute -top-1.5 -right-1.5 min-w-5 h-5 px-1 rounded-full bg-white text-red-700 text-xs font-black flex items-center justify-center shadow">
             {fallidas.length}
           </span>
         )}
@@ -44,7 +46,7 @@ export default function EstadoSincronizacion({ resumen, sinSenal }: { resumen: R
 
       {abierto && (
         <div className="fixed inset-0 z-60 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4" onClick={() => setAbierto(false)}>
-          <div className="bg-white w-full sm:max-w-md sm:rounded-2xl rounded-t-3xl max-h-[85vh] flex flex-col text-zinc-800" onClick={(e) => e.stopPropagation()}>
+          <div className="bg-white w-full sm:max-w-md sm:rounded-2xl rounded-t-3xl max-h-[85vh] flex flex-col text-zinc-800" onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label="Estado de sincronización">
             <div className="px-5 py-4 border-b border-zinc-100 flex items-center justify-between shrink-0">
               <h3 className="text-base font-black flex items-center gap-2">
                 {conectado ? <Wifi className="w-5 h-5 text-emerald-600" /> : <CloudOff className="w-5 h-5 text-amber-600" />}
@@ -89,7 +91,7 @@ export default function EstadoSincronizacion({ resumen, sinSenal }: { resumen: R
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-bold text-zinc-800">{op.descripcion}</p>
                         <p className="text-xs text-red-700 mt-0.5">{op.error}</p>
-                        <p className="text-[10px] text-zinc-400 mt-1">{new Date(op.creadaEn).toLocaleString("es-PE")}</p>
+                        <p className="text-xs text-zinc-400 mt-1">{new Date(op.creadaEn).toLocaleString("es-PE")}</p>
                       </div>
                       <button onClick={() => descartar(op.id, op.descripcion)} className="w-8 h-8 rounded-lg bg-white border border-red-200 text-red-600 hover:bg-red-100 flex items-center justify-center shrink-0" aria-label="Descartar cambio"><Trash2 className="w-4 h-4" /></button>
                     </div>

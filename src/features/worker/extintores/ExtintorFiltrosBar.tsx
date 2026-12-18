@@ -1,5 +1,7 @@
 import { useState, type Dispatch, type SetStateAction } from "react";
 import { FilterX, Search, SlidersHorizontal, TriangleAlert, X } from "lucide-react";
+import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 interface ExtintorFiltrosBarProps {
     search: string;
@@ -47,6 +49,8 @@ export default function ExtintorFiltrosBar({
     areasDisponibles,
 }: ExtintorFiltrosBarProps) {
     const [hojaAbierta, setHojaAbierta] = useState(false);
+    useTeclaEscape(hojaAbierta, () => setHojaAbierta(false));
+    useBloqueoScroll(hojaAbierta);
     const nombreSede = (v?: string) => sedesFiltroDisponibles?.find((x) => x.value === v)?.label || v;
     const activos = [
         fMarca && { etiqueta: fMarca, quitar: () => setFMarca("") },

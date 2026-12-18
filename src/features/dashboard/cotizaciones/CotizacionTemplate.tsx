@@ -162,7 +162,7 @@ export default function CotizacionTemplate({ cotizacion }: Props) {
                             </td>
                             <td className="py-3 px-2 border border-slate-300 text-right align-top">
                                 <p className="font-semibold">{fmt(it.precioUnit)}</p>
-                                <p className="text-[10px] text-slate-400 mt-1 leading-none text-right">
+                                <p className="text-xs text-slate-400 mt-1 leading-none text-right">
                                     Base: {fmt(it.baseUnit)}
                                     <br />
                                     IGV: {fmt(it.igvUnit)}
@@ -170,7 +170,7 @@ export default function CotizacionTemplate({ cotizacion }: Props) {
                             </td>
                             <td className="py-3 px-2 border border-slate-300 text-right align-top bg-slate-50">
                                 <p className="font-bold">{fmt(it.totalItem)}</p>
-                                <p className="text-[10px] text-slate-400 mt-1 leading-none text-right">
+                                <p className="text-xs text-slate-400 mt-1 leading-none text-right">
                                     Base: {fmt(it.baseItem)}
                                     <br />
                                     IGV: {fmt(it.igvItem)}

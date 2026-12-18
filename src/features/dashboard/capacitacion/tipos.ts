@@ -39,15 +39,9 @@ export interface TrabajadorCap {
   historial: { fecha: number; estado: string; puntaje: number | null; escenario: string; motivo: string | null }[];
 }
 
-export const emitir = <T,>(socket: Socket, evento: string, datos: unknown = {}, timeout = 30000) =>
-  new Promise<T>((resolve, reject) => {
-    const t = setTimeout(() => reject(new Error("El servidor no respondió")), timeout);
-    socket.emit(evento, datos, (res: any) => {
-      clearTimeout(t);
-      if (res?.success) resolve(res as T);
-      else reject(new Error(res?.error || "Error del servidor"));
-    });
-  });
+import { emitir } from "../../../utils/socket";
+
+export { emitir };
 
 export const ENLACE_WEB = (codigo: string) => `https://extintoresfama.com/capacitacion/?codigo=${encodeURIComponent(codigo)}`;
 

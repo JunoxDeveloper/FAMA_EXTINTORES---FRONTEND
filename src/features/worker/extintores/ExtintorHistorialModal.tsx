@@ -5,6 +5,7 @@ import { agruparCambios, diffSnapshots, ordinalServicio, ordinalTraslado } from 
 import { mesAnioLabel } from "../../../utils/fechas";
 import { parseEvidencias } from "../../../utils/archivos";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 interface ExtintorHistorialModalProps {
     extintor: Extintor | null;
@@ -34,6 +35,7 @@ export default function ExtintorHistorialModal({ extintor, servicios, traslados 
     const [fotoZoom, setFotoZoom] = useState<string | null>(null);
 
     useTeclaEscape(!!extintor, () => (fotoZoom ? setFotoZoom(null) : onClose()));
+    useBloqueoScroll(!!extintor);
 
     if (!extintor) return null;
 
@@ -67,7 +69,7 @@ export default function ExtintorHistorialModal({ extintor, servicios, traslados 
     });
 
     return (
-        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4" role="dialog" aria-modal="true" aria-label="Historial del extintor">
             <div className="bg-white w-full sm:max-w-xl sm:rounded-2xl rounded-t-3xl max-h-[85vh] flex flex-col">
                 <div className="px-5 py-4 border-b border-zinc-100 flex items-center justify-between shrink-0">
                     <div>
@@ -128,7 +130,7 @@ export default function ExtintorHistorialModal({ extintor, servicios, traslados 
                                                     <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 pt-1">
                                                         {grupos.map((g) => (
                                                             <div key={g.grupo} className="flex flex-col gap-1 min-w-0">
-                                                                <span className="text-[10px] font-black text-zinc-400 uppercase">{g.grupo}</span>
+                                                                <span className="text-xs font-black text-zinc-400 uppercase">{g.grupo}</span>
                                                                 {g.items.map((c) => (
                                                                     <div key={c.campo} className="flex flex-col text-xs min-w-0">
                                                                         <span className="font-bold text-zinc-600 truncate">{c.campo}</span>
@@ -142,7 +144,7 @@ export default function ExtintorHistorialModal({ extintor, servicios, traslados 
 
                                                 {fotos.length > 0 && (
                                                     <div className="flex flex-col gap-1.5 pt-1">
-                                                        <span className="flex items-center gap-1 text-[10px] font-black text-zinc-400 uppercase"><Camera className="w-3 h-3" />Evidencia ({fotos.length} foto{fotos.length === 1 ? "" : "s"})</span>
+                                                        <span className="flex items-center gap-1 text-xs font-black text-zinc-400 uppercase"><Camera className="w-3 h-3" />Evidencia ({fotos.length} foto{fotos.length === 1 ? "" : "s"})</span>
                                                         <div className="flex gap-2 overflow-x-auto scrollbar-hide py-0.5">
                                                             {fotos.map((b64, fi) => (
                                                                 <button
@@ -167,7 +169,7 @@ export default function ExtintorHistorialModal({ extintor, servicios, traslados 
             </div>
 
             {fotoZoom && (
-                <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/80 p-4" onClick={() => setFotoZoom(null)}>
+                <div className="fixed inset-0 z-60 flex items-center justify-center bg-black/80 p-4" onClick={() => setFotoZoom(null)} role="dialog" aria-modal="true" aria-label="Evidencia ampliada">
                     <img src={`data:image/jpeg;base64,${fotoZoom}`} alt="Evidencia" className="max-w-full max-h-full object-contain rounded-xl" />
                     <button onClick={() => setFotoZoom(null)} className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center" aria-label="Cerrar foto"><X className="w-5 h-5" /></button>
                 </div>

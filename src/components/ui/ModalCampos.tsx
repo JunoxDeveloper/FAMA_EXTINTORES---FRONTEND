@@ -6,7 +6,7 @@ export const modalInput = "w-full bg-zinc-950/50 border border-zinc-700 rounded-
 export function ModalSection({ title, icon: Icono, children }: { title: string; icon?: LucideIcon; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-3">
-      <p className="flex items-center gap-1.5 text-[10px] font-black text-red-500 uppercase tracking-widest border-b border-zinc-800/60 pb-2">
+      <p className="flex items-center gap-1.5 text-xs font-black text-red-500 uppercase tracking-widest border-b border-zinc-800/60 pb-2">
         {Icono && <Icono className="w-3.5 h-3.5" />}
         {title}
       </p>
@@ -18,7 +18,7 @@ export function ModalSection({ title, icon: Icono, children }: { title: string; 
 export function ModalField({ label, children, full }: { label: string; children: React.ReactNode; full?: boolean }) {
   return (
     <div className={`flex flex-col gap-1.5 ${full ? "sm:col-span-2" : ""}`}>
-      <label className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider ml-0.5">
+      <label className="text-xs font-bold text-zinc-400 uppercase tracking-wider ml-0.5">
         {label}
       </label>
       {children}

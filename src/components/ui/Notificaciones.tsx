@@ -1,6 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import toast, { Toaster } from "react-hot-toast";
 import { TriangleAlert, CircleHelp } from "lucide-react";
+import { useBloqueoScroll } from "../../hooks/useBloqueoScroll";
 
 type OpcionesConfirmacion = {
   titulo: string;
@@ -60,6 +61,7 @@ const ESTILOS: Record<Tema, { panel: string; titulo: string; texto: string; canc
 function ConfirmacionHost({ tema }: { tema: Tema }) {
   const actual = useSyncExternalStore(suscribir, () => pendiente);
   const botonConfirmar = useRef<HTMLButtonElement>(null);
+  useBloqueoScroll(!!actual);
 
   useEffect(() => {
     if (!actual) return;

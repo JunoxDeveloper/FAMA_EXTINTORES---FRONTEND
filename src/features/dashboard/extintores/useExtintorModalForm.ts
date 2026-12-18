@@ -37,7 +37,7 @@ export function useExtintorModalForm(
   };
 
   const construirPayload = () => {
-    const { evidencia, evidenciaCount, evidenciaFotos, deletedAt, ...formSinFlags } = extintorForm as any;
+    const { evidencia: _evidencia, evidenciaCount: _evidenciaCount, evidenciaFotos: _evidenciaFotos, deletedAt: _deletedAt, ...formSinFlags } = extintorForm as any;
     const bloqueado = estadoBloqueaServicio(extintorForm.estadoExtintor || "");
     const componentesBloqueados = estadoBloqueaComponentes(extintorForm.estadoExtintor || "");
 

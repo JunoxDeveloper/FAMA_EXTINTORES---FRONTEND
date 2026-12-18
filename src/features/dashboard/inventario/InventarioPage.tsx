@@ -57,7 +57,7 @@ export default function InventarioPage({ socket, catalogs, userRole }: { socket:
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar por código o nombre..."
-              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-10 py-2.5 text-sm font-medium text-zinc-200 placeholder:text-zinc-600 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all"
+              className="w-full bg-zinc-950 border border-zinc-800 rounded-xl pl-10 pr-10 py-2.5 text-sm font-medium text-zinc-200 placeholder:text-zinc-500 focus:outline-none focus:border-red-600 focus:ring-2 focus:ring-red-600/20 transition-all"
             />
             {search && (
               <button onClick={() => setSearch("")} className="absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-md flex items-center justify-center text-zinc-500 hover:text-zinc-200 hover:bg-zinc-800" aria-label="Limpiar búsqueda"><X className="w-3.5 h-3.5" /></button>
@@ -76,7 +76,7 @@ export default function InventarioPage({ socket, catalogs, userRole }: { socket:
 
         {filtrados.length === 0 ? (
           <div className="flex flex-col items-center justify-center gap-3 py-20 text-zinc-500">
-            <Package className="w-12 h-12 text-zinc-700" strokeWidth={1.5} />
+            <Package className="w-12 h-12 text-zinc-600" strokeWidth={1.5} />
             <p className="text-sm font-medium">{items.length === 0 ? "Aún no hay productos registrados" : "Ningún producto coincide con la búsqueda"}</p>
           </div>
         ) : (
@@ -101,15 +101,15 @@ export default function InventarioPage({ socket, catalogs, userRole }: { socket:
                       <td className="px-6 py-3.5 font-mono text-xs text-zinc-400">{item.codigo}</td>
                       <td className="px-3 py-3.5">
                         <p className="font-bold text-zinc-100">{item.nombre}</p>
-                        {item.operacion && <p className="text-[10px] text-zinc-500 font-semibold mt-0.5">{item.operacion}</p>}
+                        {item.operacion && <p className="text-xs text-zinc-500 font-semibold mt-0.5">{item.operacion}</p>}
                       </td>
                       <td className="px-3 py-3.5 text-zinc-400">{item.categoria || "—"}</td>
                       <td className="px-3 py-3.5">
                         <div className="inline-flex flex-col gap-1 px-3 py-2 rounded-xl bg-zinc-950 border border-zinc-800">
                           <p className="font-black text-white text-base leading-none">S/{total.toFixed(2)}</p>
-                          <div className="flex items-center gap-2 text-[10px] font-bold">
+                          <div className="flex items-center gap-2 text-xs font-bold">
                             <span className="text-amber-400">IGV S/{igv.toFixed(2)}</span>
-                            <span className="text-zinc-600">·</span>
+                            <span className="text-zinc-500">·</span>
                             <span className="text-emerald-400">Subt. S/{subtotal.toFixed(2)}</span>
                           </div>
                         </div>

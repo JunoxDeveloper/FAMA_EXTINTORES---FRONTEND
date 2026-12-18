@@ -1,5 +1,6 @@
 import { Siren, TriangleAlert } from "lucide-react";
 import { useTeclaEscape } from "../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../hooks/useBloqueoScroll";
 
 interface CoincidenciaDuplicado {
     rowIndex: number;
@@ -54,6 +55,7 @@ const normalizarSerie = (v: string) => (v || "").toLowerCase().replace(/[^a-z0-9
 
 export default function DuplicadoComparacionModal({ coincidencia, nuevo, saving, onUsarExistente, onConfirmarNuevo, onSeguirEditando }: DuplicadoComparacionModalProps) {
   useTeclaEscape(true, onSeguirEditando);
+  useBloqueoScroll(true);
     const esFuerte = coincidencia.nivel === "fuerte";
     const coincide = (campo: string) => coincidencia.camposCoincidentes.includes(campo);
 
@@ -68,7 +70,7 @@ export default function DuplicadoComparacionModal({ coincidencia, nuevo, saving,
     ];
 
     return (
-        <div className="fixed inset-0 z-70 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-70 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Posible duplicado de extintores">
             <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
                 <div className={`px-5 py-4 border-b-2 flex items-start gap-3 shrink-0 ${esFuerte ? "bg-red-50 border-red-200" : "bg-amber-50 border-amber-200"}`}>
                     {esFuerte ? <Siren className="w-7 h-7 shrink-0 text-red-600" /> : <TriangleAlert className="w-7 h-7 shrink-0 text-amber-600" />}

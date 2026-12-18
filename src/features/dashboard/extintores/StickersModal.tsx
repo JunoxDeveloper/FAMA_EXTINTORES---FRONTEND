@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import toast from "react-hot-toast";
 import { LoaderCircle, Search, Tags, X } from "lucide-react";
 import type { Extintor } from "../../../types";
@@ -17,6 +18,7 @@ type Props = {
 
 export default function StickersModal({ isOpen, extintores, empresaNombre, sedeNombreById, onClose }: Props) {
   useTeclaEscape(isOpen, onClose);
+  useBloqueoScroll(isOpen);
     const [seleccionados, setSeleccionados] = useState<Set<string>>(new Set());
     const [busqueda, setBusqueda] = useState("");
     const [generando, setGenerando] = useState(false);
@@ -97,7 +99,7 @@ export default function StickersModal({ isOpen, extintores, empresaNombre, sedeN
     };
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Imprimir stickers">
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl">
                 <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
                     <div>

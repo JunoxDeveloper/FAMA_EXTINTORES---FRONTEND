@@ -243,12 +243,12 @@ export default function ExtintorFormView({
                                     type="button"
                                     onClick={() => irAPaso(i)}
                                     aria-current={activo ? "step" : undefined}
-                                    className={`relative w-full flex flex-col items-center gap-1 py-2 rounded-xl text-[10px] md:text-xs font-black transition-all ${activo ? "bg-red-700 text-white shadow-md" : "bg-white border border-zinc-200 text-zinc-500 hover:border-zinc-300"}`}
+                                    className={`relative w-full flex flex-col items-center gap-1 py-2 rounded-xl text-xs md:text-xs font-black transition-all ${activo ? "bg-red-700 text-white shadow-md" : "bg-white border border-zinc-200 text-zinc-500 hover:border-zinc-300"}`}
                                 >
                                     <Icono className="w-4 h-4" />
                                     <span className="truncate max-w-full px-1">{p.titulo}</span>
                                     {pendientes > 0 && (
-                                        <span className={`absolute -top-1.5 -right-1 min-w-5 h-5 px-1 rounded-full text-[10px] font-black flex items-center justify-center border-2 ${activo ? "bg-amber-400 text-amber-950 border-red-700" : "bg-amber-400 text-amber-950 border-zinc-50"}`} title={`${pendientes} dato(s) por completar`}>
+                                        <span className={`absolute -top-1.5 -right-1 min-w-5 h-5 px-1 rounded-full text-xs font-black flex items-center justify-center border-2 ${activo ? "bg-amber-400 text-amber-950 border-red-700" : "bg-amber-400 text-amber-950 border-zinc-50"}`} title={`${pendientes} dato(s) por completar`}>
                                             {pendientes}
                                         </span>
                                     )}
@@ -499,7 +499,7 @@ export default function ExtintorFormView({
                             <div className="flex flex-col gap-3 h-full">
                                 {(form.motivoBaja || form.servicioExtra) && (
                                     <div className="flex flex-col gap-1.5 p-3 bg-zinc-50 border-2 border-dashed border-zinc-200 rounded-xl">
-                                        <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Se adjuntará al reporte final:</span>
+                                        <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">Se adjuntará al reporte final:</span>
                                         <div className="flex flex-wrap gap-1.5">
                                             {form.motivoBaja.split(", ").filter(Boolean).map(m => (
                                                 <span key={m} className="inline-flex items-center gap-1 bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-md"><TriangleAlert className="w-3 h-3" />{m}</span>
@@ -536,7 +536,7 @@ export default function ExtintorFormView({
                                                     className="w-full h-32 object-cover"
                                                 />
                                                 <div className="absolute top-1.5 left-1.5">
-                                                    <span className="w-6 h-6 rounded-lg bg-black/60 text-white text-[10px] font-black flex items-center justify-center">{idx + 1}</span>
+                                                    <span className="w-6 h-6 rounded-lg bg-black/60 text-white text-xs font-black flex items-center justify-center">{idx + 1}</span>
                                                 </div>
                                                 <button
                                                     type="button"

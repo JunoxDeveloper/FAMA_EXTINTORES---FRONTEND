@@ -63,3 +63,13 @@
 /* (no se aplica dentro de ventanas oscuras de la app, como el certificado o el escáner) */
 .app-workers .text-zinc-400:not(:is(.bg-zinc-950 *, .bg-zinc-900 *, .bg-zinc-800 *, .bg-black *)),
 .app-workers .placeholder\:text-zinc-400:not(:is(.bg-zinc-950 *, .bg-zinc-900 *))::placeholder { color: #6b6b74; }   /* 2.6:1 → 5.3:1 */
+
+/* Respeta prefers-reduced-motion: reduce las animaciones a transiciones casi instantáneas. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

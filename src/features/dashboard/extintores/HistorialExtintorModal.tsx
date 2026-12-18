@@ -1,6 +1,7 @@
 import { Fragment } from "react";
 import { ArrowRight, ArrowRightLeft, Building, FolderClock, History, X } from "lucide-react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import { useNavigate } from "react-router-dom";
 import type { Extintor, Servicio, TrasladoSede } from "../../../types";
 import { MESES } from "../../../constants";
@@ -26,6 +27,7 @@ export default function HistorialExtintorModal({ isOpen, extintor, servicios, tr
   const navigate = useNavigate();
 
   useTeclaEscape(isOpen, onClose);
+useBloqueoScroll(isOpen);
 
   if (!isOpen || !extintor) return null;
 
@@ -62,7 +64,7 @@ export default function HistorialExtintorModal({ isOpen, extintor, servicios, tr
   const sedeLabel = (id: string | null) => id ? (sedeNameById[id] || "—") : "Sin sede";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Historial del extintor">
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl">
         <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
           <div>
@@ -111,7 +113,7 @@ export default function HistorialExtintorModal({ isOpen, extintor, servicios, tr
                         {mesLabelDe(s.fechaRetiro)}
                       </span>
                       {Object.keys(sedeNameById).length > 0 && (
-                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[10px] font-black uppercase tracking-wider border ${s.sedeId ? "bg-zinc-800/60 border-zinc-700 text-zinc-400" : "bg-sky-950/40 border-sky-900/50 text-sky-400"}`}>
+                        <span className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-black uppercase tracking-wider border ${s.sedeId ? "bg-zinc-800/60 border-zinc-700 text-zinc-400" : "bg-sky-950/40 border-sky-900/50 text-sky-400"}`}>
                           {s.sedeId ? <Building className="w-3 h-3" /> : <FolderClock className="w-3 h-3" />}
                           {s.sedeId ? sedeLabel(s.sedeId) : "Antes de tener sedes"}
                         </span>
@@ -136,12 +138,12 @@ export default function HistorialExtintorModal({ isOpen, extintor, servicios, tr
 
                       {grupos.length > 0 && (
                         <div className="mt-3.5 pt-3.5 border-t border-zinc-800/60 flex flex-col gap-3">
-                          <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">
+                          <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">
                             {i === 0 ? "Datos registrados en este servicio" : "Qué cambió respecto al servicio anterior"}
                           </span>
                           {grupos.map((g) => (
                             <div key={g.grupo} className="flex flex-col gap-1.5">
-                              <span className="text-[10px] font-black text-zinc-400 uppercase tracking-wide flex items-center gap-1.5">
+                              <span className="text-xs font-black text-zinc-400 uppercase tracking-wide flex items-center gap-1.5">
                                 <span className="w-1 h-1 rounded-full bg-zinc-600" />
                                 {g.grupo}
                               </span>
@@ -154,7 +156,7 @@ export default function HistorialExtintorModal({ isOpen, extintor, servicios, tr
                                         <span className="text-zinc-400">{c.nuevo}</span>
                                       ) : (
                                         <span className="flex items-center gap-1.5 flex-wrap">
-                                          <span className="px-1.5 py-0.5 rounded bg-zinc-900 line-through text-zinc-600">{c.anterior}</span>
+                                          <span className="px-1.5 py-0.5 rounded bg-zinc-900 line-through text-zinc-500">{c.anterior}</span>
                                           <span className="text-red-500">→</span>
                                           <span className="px-1.5 py-0.5 rounded bg-red-950/30 font-bold text-zinc-100 border border-red-900/30">{c.nuevo}</span>
                                         </span>

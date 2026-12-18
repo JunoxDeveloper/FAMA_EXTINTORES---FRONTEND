@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import { ChevronDown, ChevronUp, ListPlus, Plus, Scale, X, type LucideIcon } from "lucide-react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 export default function OrdenPersonalizadoModal({
   isOpen,
@@ -29,6 +30,7 @@ export default function OrdenPersonalizadoModal({
   }, [isOpen, currentOrder]);
 
   useTeclaEscape(isOpen, onClose);
+useBloqueoScroll(isOpen);
 
   if (!isOpen) return null;
 
@@ -57,7 +59,7 @@ export default function OrdenPersonalizadoModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm animate-in fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/80 backdrop-blur-sm animate-in fade-in" role="dialog" aria-modal="true" aria-label="Orden personalizado">
       <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-md max-h-[85vh] shadow-2xl overflow-hidden flex flex-col">
         <div className="px-5 py-4 border-b border-zinc-800 flex justify-between items-center bg-zinc-950/50">
           <h3 className="text-lg font-black text-white flex items-center gap-2"><Icono className="w-5 h-5 text-red-500" />{title}</h3>
@@ -77,7 +79,7 @@ export default function OrdenPersonalizadoModal({
             </div>
             <div className="flex flex-wrap gap-2">
               {unselectedWeights.length === 0 ? (
-                <span className="text-sm text-zinc-600 italic">Todos los valores ya están en la lista.</span>
+                <span className="text-sm text-zinc-500 italic">Todos los valores ya están en la lista.</span>
               ) : (
                 unselectedWeights.map(w => (
                   <button key={w} onClick={() => handleAdd(w)} className="px-3 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-sm font-medium text-zinc-300 transition-colors flex items-center gap-1.5 border border-zinc-700">
@@ -93,7 +95,7 @@ export default function OrdenPersonalizadoModal({
             <label className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-2 block">Orden de Prioridad (Primero a Último)</label>
             <div className="flex flex-col gap-2 bg-zinc-950/50 p-3 rounded-xl border border-zinc-800/50 min-h-30">
               {order.length === 0 ? (
-                <div className="text-center py-6 text-sm text-zinc-600">No hay orden personalizado. Se mostrarán por defecto.</div>
+                <div className="text-center py-6 text-sm text-zinc-500">No hay orden personalizado. Se mostrarán por defecto.</div>
               ) : (
                 order.map((w, i) => (
                   <div key={w} className="flex items-center justify-between bg-zinc-800 px-3 py-2 rounded-lg border border-zinc-700">

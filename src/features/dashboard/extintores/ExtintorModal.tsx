@@ -9,6 +9,8 @@ import { CreatableSelect } from "../../../components/ui/CreatableSelect";
 import { MultiSelect } from "../../../components/ui/MultiSelect";
 import DuplicadoComparacionModal from "../../../components/extintores/DuplicadoComparacionModal";
 import CampoArea from "../../../components/extintores/CampoArea";
+import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { Socket } from "socket.io-client";
 
 type Coincidencia = { uid: string; rowIndex: number; nSerie: string; nInterno: string; marca: string; agenteExtintor: string; peso: string; unidadPeso: string; fechaFabricacion: string; mesRealizadoPH: string; realizadoPH: string; sedeId: string | null; estadoExtintor: string; nivel: "fuerte" | "sospechosa"; camposCoincidentes: string[] };
@@ -35,6 +37,8 @@ type Props = {
 };
 
 export default function ExtintorModal({ form, setForm, isEditing, onClose, onSave, saving, marcas, agentes, recargas, motivosBaja, serviciosExtra, socket, userRole, coincidencias, onUsarExistente, onCerrarAvisoDuplicado, onConfirmarYGuardar, areas = [] }: Props) {
+    useTeclaEscape(!saving, onClose);
+    useBloqueoScroll(true);
     const setEF = (k: string, v: string) => {
         setForm((p) => {
             const next = { ...p, [k]: v };
@@ -66,7 +70,7 @@ export default function ExtintorModal({ form, setForm, isEditing, onClose, onSav
     const faltantes = getCamposFaltantes(form as Extintor);
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label={isEditing ? "Editar extintor" : "Nuevo extintor"}>
             <div className="bg-zinc-900 border border-zinc-800 rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl">
                 <div className="px-6 py-4 border-b border-zinc-800 flex items-center justify-between shrink-0">
                     <h3 className="text-lg font-bold text-white">{isEditing ? "Editar Extintor" : "Nuevo Extintor"}</h3>
@@ -282,7 +286,7 @@ export default function ExtintorModal({ form, setForm, isEditing, onClose, onSav
                         <div className="flex flex-col gap-3">
                             {(form.motivoBaja || form.servicioExtra) && (
                                 <div className="flex flex-col gap-1.5 p-3 bg-zinc-950/50 border border-dashed border-zinc-700 rounded-xl">
-                                    <span className="text-[10px] font-bold text-zinc-500 uppercase tracking-wider">Se adjuntará al reporte final:</span>
+                                    <span className="text-xs font-bold text-zinc-500 uppercase tracking-wider">Se adjuntará al reporte final:</span>
                                     <div className="flex flex-wrap gap-1.5">
                                         {(form.motivoBaja || "").split(",").map(m => m.trim()).filter(Boolean).map(m => (
                                             <span key={m} className="bg-red-950/80 text-red-400 text-xs font-bold px-2 py-1 rounded-md border border-red-900/50 inline-flex items-center gap-1"><TriangleAlert className="w-3 h-3" />{m}</span>

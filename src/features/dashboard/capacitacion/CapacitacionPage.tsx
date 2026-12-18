@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { Socket } from "socket.io-client";
 import toast from "react-hot-toast";
 import {
   ArrowLeft, Award, Copy, Download, ExternalLink, GraduationCap, KeyRound, LoaderCircle, MessageCircle, Palette, Plus, Power, RotateCcw, Search, Users, X,
 } from "lucide-react";
 import PlantillaEditor from "./PlantillaEditor";
+import { confirmar } from "../../../components/ui/Notificaciones";
 import { ENLACE_WEB, descargarBase64, emitir, useCodigosCap, type CodigoCap, type TrabajadorCap } from "./tipos";
 
 const inputCls = "w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-red-600";
@@ -16,6 +18,7 @@ const fecha = (s: string | number) => {
 
 function NuevoCodigo({ socket, onClose }: { socket: Socket; onClose: () => void }) {
   useTeclaEscape(true, onClose);
+  useBloqueoScroll(true);
   const [empresas, setEmpresas] = useState<{ id: string; razonSocial: string }[]>([]);
   const [d, setD] = useState({ empresaId: "", empresaNombre: "", cupos: 20, intentosMax: 3, notaMinima: 70, venceEn: "" });
   const [ocupado, setOcupado] = useState(false);
@@ -79,7 +82,13 @@ function Resultados({ socket, codigo, onVolver }: { socket: Socket; codigo: Codi
     } catch (e) { toast.error((e as Error).message); }
   };
   const reiniciar = async (t: TrabajadorCap) => {
-    if (!window.confirm(`¿Dar nuevos intentos a ${t.nombres} ${t.apellidos}? Se borran sus intentos no aprobados.`)) return;
+    const ok = await confirmar({
+      titulo: `¿Dar nuevos intentos a ${t.nombres} ${t.apellidos}?`,
+      mensaje: "Se borran sus intentos no aprobados.",
+      textoConfirmar: "Dar intentos",
+      peligro: true,
+    });
+    if (!ok) return;
     try { await emitir(socket, "cap:trabajador:reiniciar", { trabajadorId: t.id }); toast.success("Intentos habilitados"); } catch (e) { toast.error((e as Error).message); }
   };
   const csv = () => {
@@ -109,7 +118,7 @@ function Resultados({ socket, codigo, onVolver }: { socket: Socket; codigo: Codi
       {!lista ? (
         <div className="flex justify-center py-16"><LoaderCircle className="w-6 h-6 text-red-500 animate-spin" /></div>
       ) : filtrados.length === 0 ? (
-        <div className="text-center py-16 text-zinc-600 rounded-2xl border border-dashed border-zinc-800"><Users className="w-10 h-10 mx-auto mb-2 text-zinc-700" />Aún no hay trabajadores registrados con este código.</div>
+        <div className="text-center py-16 text-zinc-500 rounded-2xl border border-dashed border-zinc-800"><Users className="w-10 h-10 mx-auto mb-2 text-zinc-600" />Aún no hay trabajadores registrados con este código.</div>
       ) : (
         <div className="overflow-x-auto rounded-2xl border border-zinc-800">
           <table className="w-full text-sm">
@@ -183,8 +192,8 @@ export default function CapacitacionPage({ socket }: { socket: Socket | null }) 
           {cargando && !codigos.length ? (
             <div className="flex justify-center py-16"><LoaderCircle className="w-6 h-6 text-red-500 animate-spin" /></div>
           ) : !codigos.length ? (
-            <div className="text-center py-16 text-zinc-600 rounded-2xl border border-dashed border-zinc-800">
-              <KeyRound className="w-10 h-10 mx-auto mb-2 text-zinc-700" />Crea un código para que una empresa registre a sus trabajadores.
+            <div className="text-center py-16 text-zinc-500 rounded-2xl border border-dashed border-zinc-800">
+              <KeyRound className="w-10 h-10 mx-auto mb-2 text-zinc-600" />Crea un código para que una empresa registre a sus trabajadores.
             </div>
           ) : (
             <div className="grid gap-3 lg:grid-cols-2">
@@ -197,7 +206,7 @@ export default function CapacitacionPage({ socket }: { socket: Socket | null }) 
                         <p className="font-black text-white truncate">{c.empresaNombre}</p>
                         <p className="font-mono text-sm text-red-400 tracking-wide">{c.codigo}</p>
                       </div>
-                      <span className={`shrink-0 text-[10px] font-black uppercase px-2 py-1 rounded-md ${!c.activo ? "bg-zinc-800 text-zinc-500" : vencido ? "bg-amber-950/50 text-amber-400" : "bg-emerald-950/50 text-emerald-400"}`}>{!c.activo ? "Inactivo" : vencido ? "Vencido" : "Activo"}</span>
+                      <span className={`shrink-0 text-xs font-black uppercase px-2 py-1 rounded-md ${!c.activo ? "bg-zinc-800 text-zinc-500" : vencido ? "bg-amber-950/50 text-amber-400" : "bg-emerald-950/50 text-emerald-400"}`}>{!c.activo ? "Inactivo" : vencido ? "Vencido" : "Activo"}</span>
                     </div>
                     <div className="grid grid-cols-3 gap-2 text-center text-xs">
                       <div className="rounded-lg bg-zinc-950/60 py-2"><p className="text-zinc-500">Registrados</p><p className="text-white font-black text-base">{c.registrados}<span className="text-zinc-500 text-xs">/{c.cupos}</span></p></div>

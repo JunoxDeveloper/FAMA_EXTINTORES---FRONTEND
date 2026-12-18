@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 import type { Socket } from "socket.io-client";
 import { Building, ChevronRight, CircleCheck, ClipboardCheck, ClipboardList, LoaderCircle, Map as MapaIcono, ScanQrCode, Search, SearchX, TriangleAlert, X } from "lucide-react";
 import type { CampanaInspeccion, DetalleInspeccion, ExtintorInspeccion } from "../../../types";
@@ -19,13 +20,14 @@ type Filtro = "pendientes" | "inspeccionados" | "no_encontrados" | "todos";
 
 function LectorQR({ onLeer, onClose }: { onLeer: (uid: string) => void; onClose: () => void }) {
   useTeclaEscape(true, onClose);
+  useBloqueoScroll(true);
   const lector = useLectorQR(onLeer);
   useEffect(() => {
     void lector.iniciar();
     return () => lector.detener();
   }, []);
   return (
-    <div className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4 gap-4">
+    <div className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4 gap-4" role="dialog" aria-modal="true" aria-label="Lector de código QR">
       <div className="relative w-full max-w-sm aspect-square rounded-2xl overflow-hidden bg-zinc-900">
         <video ref={lector.videoRef} muted playsInline className="w-full h-full object-cover" />
         <canvas ref={lector.canvasRef} className="hidden" />
@@ -155,7 +157,7 @@ export default function InspeccionesView({ socket, campanas, onAviso }: Props) {
         <div className="bg-white rounded-2xl border border-zinc-200 p-5 flex flex-col gap-3 shadow-sm">
           <div className="flex items-start gap-3">
             <div className="flex-1 min-w-0">
-              <span className="text-[10px] font-black uppercase tracking-widest text-red-600">Inspección · {campana ? textoPeriodo(campana.periodo) : ""}</span>
+              <span className="text-xs font-black uppercase tracking-widest text-red-600">Inspección · {campana ? textoPeriodo(campana.periodo) : ""}</span>
               <p className="text-base font-black text-zinc-800 truncate">{campana?.empresaNombre}</p>
               <p className="text-xs font-bold text-zinc-500">{campana?.sedeNombre || "Toda la empresa"}</p>
             </div>
@@ -207,7 +209,7 @@ export default function InspeccionesView({ socket, campanas, onAviso }: Props) {
                   <p className="text-[11px] text-zinc-500 truncate">{[e.area || "Sin ubicación", e.agenteExtintor, [e.peso, e.unidadPeso].filter(Boolean).join(" ")].filter(Boolean).join(" · ")}</p>
                 </div>
                 {conHallazgo && <TriangleAlert className="w-4 h-4 text-amber-500 shrink-0" />}
-                {r?.pendiente && <span className="text-[10px] font-black text-amber-600 shrink-0">Por enviar</span>}
+                {r?.pendiente && <span className="text-xs font-black text-amber-600 shrink-0">Por enviar</span>}
               </button>
             );
           })}

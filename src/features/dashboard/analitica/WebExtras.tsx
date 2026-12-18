@@ -24,7 +24,7 @@ export function QueHacer({ inf, onIr }: { inf: Informe; onIr: (pestana: string) 
             {vis.map((r, i) => (
               <li key={i}>
                 <button onClick={() => r.pestana && onIr(r.pestana)} className="flex w-full gap-3 rounded-xl bg-zinc-900/50 p-3 text-left hover:bg-zinc-900 transition-colors">
-                  <span className={`shrink-0 h-fit px-2 py-0.5 rounded-md text-[10px] font-black uppercase ${COLOR_PRIORIDAD[r.prioridad]}`}>{r.prioridad}</span>
+                  <span className={`shrink-0 h-fit px-2 py-0.5 rounded-md text-xs font-black uppercase ${COLOR_PRIORIDAD[r.prioridad]}`}>{r.prioridad}</span>
                   <span className="min-w-0">
                     <span className="block text-sm font-bold text-zinc-100">{r.titulo}</span>
                     <span className="block text-xs text-zinc-400 mt-0.5">{r.detalle}</span>
@@ -125,10 +125,10 @@ export function CuandoContactan({ inf, dias }: { inf: Informe; dias: number }) {
             <div className="overflow-x-auto">
               <div className="grid gap-[2px] min-w-[520px]" style={{ gridTemplateColumns: "32px repeat(24, minmax(0, 1fr))" }}>
                 <span />
-                {Array.from({ length: 24 }, (_, h) => <span key={h} className="text-[9px] text-zinc-500 text-center">{h % 3 === 0 ? h : ""}</span>)}
+                {Array.from({ length: 24 }, (_, h) => <span key={h} className="text-xs text-zinc-500 text-center">{h % 3 === 0 ? h : ""}</span>)}
                 {DIAS.map((d, i) => (
                   <div key={d} className="contents">
-                    <span className="text-[10px] font-bold text-zinc-400 self-center">{d}</span>
+                    <span className="text-xs font-bold text-zinc-400 self-center">{d}</span>
                     {Array.from({ length: 24 }, (_, h) => {
                       const c = mapa.get(`${i}-${h}`);
                       const x = c ? c[met] ?? 0 : 0;

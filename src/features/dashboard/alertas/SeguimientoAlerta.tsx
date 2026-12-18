@@ -18,7 +18,7 @@ export function SeguimientoPill({ s }: { s?: Seguimiento }) {
   const Icono = e.icono;
   const detalle = s?.estado === "agendado" && s.fecha ? fechaCorta(s.fecha) : s?.estado === "contactado" ? fechaCorta(s.actualizadoEn) : "";
   return (
-    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-[10px] font-black whitespace-nowrap ${e.clase}`} title={s?.nota || undefined}>
+    <span className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-md border text-xs font-black whitespace-nowrap ${e.clase}`} title={s?.nota || undefined}>
       <Icono className="w-3 h-3" />{e.label}{detalle && <span className="font-bold opacity-80">· {detalle}</span>}
     </span>
   );
@@ -51,9 +51,9 @@ export default function SeguimientoAlerta({ empresaId, seguimiento, onGuardar }:
   return (
     <div className="flex flex-col gap-3 p-4 rounded-xl border border-zinc-800/60 bg-zinc-900/40">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[10px] font-black uppercase tracking-wider text-zinc-500">Seguimiento comercial</p>
+        <p className="text-xs font-black uppercase tracking-wider text-zinc-500">Seguimiento comercial</p>
         {seguimiento && seguimiento.estado !== "pendiente" && (
-          <p className="text-[10px] text-zinc-600">Actualizado {fechaCorta(seguimiento.actualizadoEn)}{seguimiento.usuario && ` por ${seguimiento.usuario}`}</p>
+          <p className="text-xs text-zinc-500">Actualizado {fechaCorta(seguimiento.actualizadoEn)}{seguimiento.usuario && ` por ${seguimiento.usuario}`}</p>
         )}
       </div>
       <div className="flex flex-wrap items-center gap-2">

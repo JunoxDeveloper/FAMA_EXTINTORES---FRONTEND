@@ -21,7 +21,7 @@ export function Card({ title, icon: Icono, children, faltante }: { title: string
 }
 
 function EtiquetaFalta() {
-  return <span className="px-1.5 py-0.5 rounded-md bg-amber-400 text-amber-950 text-[9px] font-black uppercase tracking-wider normal-case">Falta</span>;
+  return <span className="px-1.5 py-0.5 rounded-md bg-amber-400 text-amber-950 text-xs font-black uppercase tracking-wider normal-case">Falta</span>;
 }
 
 export function Field({ label, children, className = "", faltante }: { label: string; children: React.ReactNode; className?: string; faltante?: boolean }) {

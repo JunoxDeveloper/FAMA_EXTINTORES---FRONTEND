@@ -126,7 +126,7 @@ export default function DashboardPage({ user, onLogout }: { user: Usuario; onLog
       <Icono className="w-4 h-4 shrink-0" />
       {menuAbierto && <span className="hidden sm:inline md:inline">{label}</span>}
       {!!badge && (
-        <span className={`${menuAbierto ? "ml-auto" : "absolute top-0.5 right-0.5"} min-w-5 h-5 px-1.5 rounded-full bg-red-600 text-white text-[10px] font-black flex items-center justify-center`}>
+        <span className={`${menuAbierto ? "ml-auto" : "absolute top-0.5 right-0.5"} min-w-5 h-5 px-1.5 rounded-full bg-red-600 text-white text-xs font-black flex items-center justify-center`}>
           {badge > 99 ? "99+" : badge}
         </span>
       )}
@@ -134,8 +134,7 @@ export default function DashboardPage({ user, onLogout }: { user: Usuario; onLog
   );
 
   return (
-    <div className="panel-oscuro min-h-screen bg-zinc-950 text-zinc-100 selection:bg-red-500/30 pb-10"
-      style={{ fontFamily: "'Instrument Sans', 'SF Pro Display', system-ui, sans-serif" }}>
+    <div className="panel-oscuro min-h-screen bg-zinc-950 text-zinc-100 selection:bg-red-500/30 pb-10">
 
       <Notificaciones tema="oscuro" />
 
@@ -152,7 +151,7 @@ export default function DashboardPage({ user, onLogout }: { user: Usuario; onLog
             <div className="flex items-center gap-3">
               <div>
                 <p className="text-lg sm:text-xl font-black tracking-[3px] text-white leading-none">FAMA</p>
-                <p className="text-[9px] font-bold tracking-[4px] uppercase text-red-500 mt-0.5">Dashboard</p>
+                <p className="text-xs font-bold tracking-[4px] uppercase text-red-500 mt-0.5">Dashboard</p>
               </div>
               <div className="h-7 w-px bg-zinc-800 mx-1 sm:mx-2 hidden sm:block" />
               <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-zinc-900/50 border border-zinc-800/50">
@@ -204,7 +203,7 @@ export default function DashboardPage({ user, onLogout }: { user: Usuario; onLog
               {menuAbierto ? (
                 <p className={`hidden md:flex items-center gap-2 px-3 pb-1.5 text-[11px] font-black uppercase tracking-[0.14em] ${g.titulo === "Experimental" ? "text-amber-500/90" : "text-zinc-500"}`}>
                   {g.titulo}
-                  {g.titulo === "Experimental" && <span className="px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-[10px] tracking-normal normal-case">Beta</span>}
+                  {g.titulo === "Experimental" && <span className="px-1.5 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-xs tracking-normal normal-case">Beta</span>}
                 </p>
               ) : (
                 <span className="sr-only">{g.titulo}</span>

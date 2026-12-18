@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { ArrowRight, CalendarX2, FileQuestion, LoaderCircle, Tag, X } from "lucide-react";
 import { confirmar } from "../../../components/ui/Notificaciones";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 export type ModoLimpieza = "servicios" | "internos" | "sinServicio";
 
@@ -53,6 +54,7 @@ export default function LimpiezaDatosModal({ modo, socket, onClose, onCambio }: 
   const [aplicando, setAplicando] = useState(false);
 
   useTeclaEscape(!!modo && !aplicando, onClose);
+useBloqueoScroll(!!modo && !aplicando);
 
   const clave = (x: any) => (modo === "servicios" ? x.id : x.uid);
 
@@ -128,7 +130,7 @@ export default function LimpiezaDatosModal({ modo, socket, onClose, onCambio }: 
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-label="Limpieza de datos">
       <div className="w-full max-w-3xl max-h-[90vh] flex flex-col bg-zinc-950 border border-zinc-800 rounded-2xl shadow-2xl">
         <div className="flex items-start justify-between gap-4 p-5 border-b border-zinc-800">
           <div>
@@ -190,7 +192,7 @@ export default function LimpiezaDatosModal({ modo, socket, onClose, onCambio }: 
                             </span>
                             <span className="flex items-center gap-1.5 font-bold shrink-0">
                               <span className="text-amber-300">{x.nInterno || "vacío"}</span>
-                              <ArrowRight className="w-3 h-3 text-zinc-600" />
+                              <ArrowRight className="w-3 h-3 text-zinc-500" />
                               <span className="text-emerald-300">S/TAG</span>
                             </span>
                           </span>

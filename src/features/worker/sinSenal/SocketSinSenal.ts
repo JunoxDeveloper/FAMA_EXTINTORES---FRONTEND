@@ -1,5 +1,6 @@
 import type { Socket } from "socket.io-client";
 import { nuevoUid } from "../../../utils/extintores";
+import { claveSede } from "../../../utils/sede";
 import { guardarLocal, leerLocal } from "./almacenLocal";
 
 type Oyente = (...args: any[]) => void;
@@ -95,9 +96,6 @@ const ESPERA_ESCRITURA_MS = 15000;
 const AVISO_DESCONEXION_MS = 5000;
 
 const nuevoId = nuevoUid;
-
-const claveSede = (sedeId?: string | null): string =>
-  sedeId === undefined ? "__todas__" : sedeId === null ? "__sin_sede__" : sedeId;
 
 const perteneceAFiltro = (servicio: any, filtro: string) =>
   filtro === "__todas__" || (filtro === "__sin_sede__" ? !servicio.sedeId : servicio.sedeId === filtro);

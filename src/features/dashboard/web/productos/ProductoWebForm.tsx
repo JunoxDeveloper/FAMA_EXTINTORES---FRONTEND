@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Socket } from "socket.io-client";
 import toast from "react-hot-toast";
+import { useTeclaEscape } from "../../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../../hooks/useBloqueoScroll";
 import { ArrowLeft, ArrowRight, ExternalLink, ImagePlus, LoaderCircle, Save, Search, Star, Trash2, X } from "lucide-react";
 import {
   SITIO_WEB, emitir, prepararImagen, productoVacio, urlImagen,
@@ -23,7 +25,7 @@ const LOGOS = [
   { k: "logoIndeci", l: "INDECI" }, { k: "logoNfpa", l: "NFPA" }, { k: "logoFm", l: "FM Approved" },
 ] as const;
 
-const inputCls = "w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-600 focus:outline-none focus:border-red-600";
+const inputCls = "w-full bg-zinc-950 border border-zinc-800 rounded-xl px-3 py-2.5 text-sm text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:border-red-600";
 
 function Seccion({ titulo, ayuda, children }: { titulo: string; ayuda?: string; children: ReactNode }) {
   return (
@@ -42,7 +44,7 @@ function Campo({ label, ayuda, className = "", children }: { label: string; ayud
     <label className={`flex flex-col gap-1.5 ${className}`}>
       <span className="text-xs font-bold text-zinc-400">{label}</span>
       {children}
-      {ayuda && <span className="text-[11px] text-zinc-600">{ayuda}</span>}
+      {ayuda && <span className="text-[11px] text-zinc-500">{ayuda}</span>}
     </label>
   );
 }
@@ -87,12 +89,8 @@ export default function ProductoWebForm({ socket, taxonomias, productoId, onClos
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [productoId]);
 
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && !guardando && onClose();
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => { document.removeEventListener("keydown", onKey); document.body.style.overflow = ""; };
-  }, [guardando, onClose]);
+  useTeclaEscape(!guardando, onClose);
+  useBloqueoScroll(true);
 
   const set = <K extends keyof ProductoWeb>(k: K, v: ProductoWeb[K]) => setP((prev) => ({ ...prev, [k]: v }));
   const txt = (k: keyof ProductoWeb) => ({
@@ -228,7 +226,7 @@ export default function ProductoWebForm({ socket, taxonomias, productoId, onClos
                 {p.imagenes.map((im, i) => (
                   <div key={im.src + i} className="group relative rounded-xl overflow-hidden border border-zinc-800 bg-white">
                     <img src={urlImagen(im.src)} alt={im.alt || ""} className="w-full aspect-[800/1050] object-contain" loading="lazy" />
-                    {i === 0 && <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-md bg-red-600 px-1.5 py-0.5 text-[10px] font-black text-white"><Star className="w-3 h-3" />Principal</span>}
+                    {i === 0 && <span className="absolute top-2 left-2 inline-flex items-center gap-1 rounded-md bg-red-600 px-1.5 py-0.5 text-xs font-black text-white"><Star className="w-3 h-3" />Principal</span>}
                     <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 p-1.5 bg-gradient-to-t from-black/80 to-transparent">
                       <button type="button" onClick={() => moverImagen(i, -1)} disabled={i === 0} className="p-1.5 rounded-lg bg-zinc-900/90 text-zinc-200 disabled:opacity-30" aria-label="Mover a la izquierda"><ArrowLeft className="w-3.5 h-3.5" /></button>
                       <button type="button" onClick={() => set("imagenes", p.imagenes.filter((_, j) => j !== i))} className="p-1.5 rounded-lg bg-red-700 text-white" aria-label="Quitar imagen"><Trash2 className="w-3.5 h-3.5" /></button>

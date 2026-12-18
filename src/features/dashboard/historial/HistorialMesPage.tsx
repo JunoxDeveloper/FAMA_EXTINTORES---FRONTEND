@@ -80,7 +80,7 @@ export default function HistorialMesPage() {
 
       {registros.length === 0 ? (
         <div className="flex flex-col items-center justify-center gap-4 py-20 text-zinc-500 bg-zinc-900/20 rounded-3xl border border-dashed border-zinc-800">
-          <History className="w-14 h-14 text-zinc-700" strokeWidth={1.5} />
+          <History className="w-14 h-14 text-zinc-600" strokeWidth={1.5} />
           <p className="text-base font-medium">No hay registros para {mesInfo?.label || mes} {anioNumero}.</p>
         </div>
       ) : (

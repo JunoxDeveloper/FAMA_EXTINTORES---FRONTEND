@@ -5,6 +5,7 @@ import { COMP_LABELS } from "../../../constants";
 import { estadoColor, serviceBadge } from "../../../utils/estadosExtintor";
 import { formatRealizadoPH, formatVencimPH } from "../../../utils/pruebaHidrostatica";
 import { useTeclaEscape } from "../../../hooks/useTeclaEscape";
+import { useBloqueoScroll } from "../../../hooks/useBloqueoScroll";
 
 /**
  * Ficha lateral de un extintor: se abre al pulsar cualquier fila de la tabla.
@@ -23,6 +24,7 @@ export default function FichaExtintor({ ext, numero, sede, enServicio, onClose, 
   onEliminar: () => void;
 }) {
   useTeclaEscape(!!ext, onClose);
+  useBloqueoScroll(!!ext);
   if (!ext) return null;
   const badges = serviceBadge(ext.ma, ext.recarga, ext.ph);
   const componentes = (["valvula", "manguera", "manometro", "tobera"] as const).filter((k) => (ext as any)[k] === "SI" || (ext as any)[k] === true);

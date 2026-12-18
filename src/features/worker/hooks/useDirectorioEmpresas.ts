@@ -4,7 +4,7 @@ import type { Socket } from "socket.io-client";
 export type DatosDirectorio = { extintores: number; ultimoServicio: string | null; areas: string[] };
 
 const CLAVE = "fama_directorio_empresas";
-const EVENTOS = ["empresa:list", "servicio:recientesChanged", "extintor:updated", "fusion:changed"];
+const EVENTOS = ["empresa:list", "servicio:recientesChanged", "extintor:updated", "alertas:changed", "fusion:changed"];
 
 const leerCache = (): Record<string, DatosDirectorio> => {
   try { return JSON.parse(localStorage.getItem(CLAVE) || "{}"); } catch { return {}; }

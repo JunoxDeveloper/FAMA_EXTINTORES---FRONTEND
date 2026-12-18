@@ -30,7 +30,7 @@ function Tarjeta({ s, onEstado }: { s: SolicitudWeb; onEstado: (e: EstadoSolicit
     <div className={`rounded-2xl border p-5 flex flex-col gap-4 ${s.status === "nuevo" ? "border-red-900/50 bg-red-950/10" : "border-zinc-800/60 bg-zinc-900/40"}`}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <span className={`inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider px-2 py-1 rounded-md border ${esCotizacion ? "text-amber-400 bg-amber-950/30 border-amber-900/40" : "text-sky-400 bg-sky-950/30 border-sky-900/40"}`}>
+          <span className={`inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider px-2 py-1 rounded-md border ${esCotizacion ? "text-amber-400 bg-amber-950/30 border-amber-900/40" : "text-sky-400 bg-sky-950/30 border-sky-900/40"}`}>
             {esCotizacion ? <ReceiptText className="w-3 h-3" /> : <Mail className="w-3 h-3" />}{esCotizacion ? "Cotización" : "Contacto"}
           </span>
           <h4 className="mt-2 text-base font-black text-white">{s.name}</h4>
@@ -47,7 +47,7 @@ function Tarjeta({ s, onEstado }: { s: SolicitudWeb; onEstado: (e: EstadoSolicit
 
       {s.items.length > 0 && (
         <div className="rounded-xl border border-zinc-800/60 overflow-hidden">
-          <div className="px-3 py-2 bg-zinc-900/60 text-[10px] font-black uppercase tracking-wider text-zinc-500">{s.items.length} producto{s.items.length === 1 ? "" : "s"} · {totalUnidades} unidad{totalUnidades === 1 ? "" : "es"}</div>
+          <div className="px-3 py-2 bg-zinc-900/60 text-xs font-black uppercase tracking-wider text-zinc-500">{s.items.length} producto{s.items.length === 1 ? "" : "s"} · {totalUnidades} unidad{totalUnidades === 1 ? "" : "es"}</div>
           <ul className="divide-y divide-zinc-800/60">
             {s.items.map((i) => (
               <li key={i.slug} className="flex items-center justify-between gap-3 px-3 py-2 text-xs">
@@ -114,8 +114,8 @@ export default function SolicitudesWebPage({ socket }: { socket: Socket | null }
       {loading && solicitudes.length === 0 ? (
         <div className="flex items-center justify-center py-20"><div className="w-6 h-6 border-2 border-zinc-700 border-t-red-500 rounded-full animate-spin" /></div>
       ) : lista.length === 0 ? (
-        <div className="text-center py-20 text-zinc-600 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
-          <Inbox className="w-12 h-12 mb-3 mx-auto text-zinc-700" strokeWidth={1.5} />
+        <div className="text-center py-20 text-zinc-500 bg-zinc-950/20 rounded-2xl border border-dashed border-zinc-800/60">
+          <Inbox className="w-12 h-12 mb-3 mx-auto text-zinc-600" strokeWidth={1.5} />
           <p className="text-sm font-medium">No hay solicitudes {filtro === "nuevo" ? "nuevas" : "en esta vista"}.</p>
         </div>
       ) : (
